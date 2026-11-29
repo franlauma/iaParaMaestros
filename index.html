@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentes y skills: guía práctica</title>
+<style>
+:root{--blue:#1F2FE0;--navy:#2E3060;--gray:#5E6180;--body:#4A4D6A;--lav:#E4E5F5;--bg:#F2F3F6;--card:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--navy:#E8E9FF;--gray:#A9ACCB;--body:#C9CBE6;--lav:#2A2C55;--bg:#151629;--card:#1D1F3A;--blue:#8E99FF}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--body);font-family:Arial,Helvetica,sans-serif;line-height:1.5;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+main{max-width:1100px;margin:0 auto;padding:40px 20px 80px}
+.kicker{color:var(--blue);font-weight:700;font-size:14px;letter-spacing:.08em}
+h1{color:var(--navy);font-size:clamp(30px,6vw,52px);margin:6px 0 8px;line-height:1.1}
+h2{color:var(--navy);font-size:clamp(22px,4vw,30px);margin:56px 0 6px}
+h2 span{color:var(--blue)}
+.sub{color:var(--gray);margin:0 0 22px;font-size:17px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border:2px solid var(--blue);border-radius:10px;padding:16px 18px}
+.card h3{color:var(--blue);margin:0 0 6px;font-size:18px}
+.card p,.card li{margin:0 0 6px;font-size:15px}
+.card ol,.card ul{padding-left:20px;margin:0}
+.note{display:flex;gap:14px;align-items:flex-start;border-radius:10px;padding:16px 18px;margin-top:16px}
+.note.warn{background:var(--lav)}
+.note.tip{background:var(--card);border:2px solid var(--blue)}
+.note h3{margin:0 0 4px;font-size:18px}
+.note.warn h3{color:var(--gray)}.note.tip h3{color:var(--blue)}
+.note p{margin:0;font-size:15px}
+.ico{flex:0 0 38px;font-size:32px;line-height:1}
+.btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:8px;margin-top:8px}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+a{color:var(--blue)}
+code{background:var(--lav);padding:1px 6px;border-radius:4px;font-size:.92em}
+footer{margin-top:60px;color:var(--gray);font-size:14px;border-top:1px solid var(--lav);padding-top:16px}
+</style>
+</head>
+<body>
+<main>
+<div class="kicker">GUÍA PRÁCTICA</div>
+<h1>Cómo crear agentes y skills</h1>
+<p class="sub">Claude Cowork · ChatGPT (Work) · Gemini. Actualizada a 28 de noviembre de 2026.</p>
+
+<div class="grid">
+  <div class="card"><h3>Claude Cowork</h3><p>Agentes: subagentes dentro de un plugin.</p><p>Skills: carpeta con <code>SKILL.md</code> subida como ZIP.</p></div>
+  <div class="card"><h3>ChatGPT (Work)</h3><p>Agentes: pestaña Agentes del área de trabajo.</p><p>Skills: Plugins → pestaña Skills.</p></div>
+  <div class="card"><h3>Gemini</h3><p>Skills: página Skills de la app, Workspace o Gemini Enterprise.</p><p>Sustituyen poco a poco a los Gems.</p></div>
+</div>
+<div class="note tip"><div class="ico">⭐</div><div><h3>Dato clave</h3><p>Las skills usan el formato abierto <code>SKILL.md</code>, así que casi siempre puedes llevarlas de una plataforma a otra.</p></div></div>
+
+<h2><span>01 |</span> Descarga la guía</h2>
+<p class="sub">Versión completa en Word, con todos los pasos y las fuentes.</p>
+<a class="btn" href="Guia_agentes_y_skills.docx" download>Descargar guía (.docx)</a>
+
+<h2><span>02 |</span> Agentes en Claude Cowork</h2>
+<p class="sub">Son subagentes que viajan dentro de un plugin.</p>
+<div class="card"><ol>
+  <li>Define un flujo repetitivo con pasos claros.</li>
+  <li>Crea el plugin: carpeta con <code>skills/</code> y <code>agents/</code>.</li>
+  <li>Escribe un archivo <code>.md</code> por agente: nombre, descripción, herramientas e instrucciones.</li>
+  <li>Comprime la carpeta y súbela desde Customize, o pide a Claude que la cree.</li>
+  <li>Pruébalo con una tarea real y ajusta las descripciones.</li>
+</ol></div>
+<div class="note warn"><div class="ico">⚠️</div><div><h3>Ojo</h3><p>Los subagentes solo se ejecutan en Cowork y Claude Code; en el chat normal aparecen en gris.</p></div></div>
+
+<h2><span>03 |</span> Agentes en ChatGPT (Work)</h2>
+<p class="sub">Agentes del área de trabajo, en vista previa para planes Business, Enterprise, Edu y Teachers.</p>
+<div class="card"><ol>
+  <li>Barra lateral → Agentes.</li>
+  <li>Elige una plantilla, describe lo que quieres o empieza en blanco.</li>
+  <li>Revisa el plan y pulsa Crear este agente.</li>
+  <li>Añade herramientas, apps, MCP, skills y archivos.</li>
+  <li>Pulsa Crear y compártelo en ChatGPT o Slack.</li>
+</ol></div>
+
+<h2><span>04 |</span> Skills en Claude Cowork</h2>
+<p class="sub">Una skill es una carpeta con un <code>SKILL.md</code>.</p>
+<div class="card"><ol>
+  <li>Escribe <code>SKILL.md</code> con <code>name</code> y <code>description</code> (máx. 200 caracteres).</li>
+  <li>Añade recursos opcionales: referencias, ejemplos, scripts.</li>
+  <li>Comprime la carpeta: <code>mi-skill.zip</code> → <code>mi-skill/SKILL.md</code>.</li>
+  <li>Customize → Skills → + → Crear skill → Subir una skill.</li>
+  <li>Actívala y prueba prompts que deberían dispararla.</li>
+</ol></div>
+
+<h2><span>05 |</span> Skills en ChatGPT (Work)</h2>
+<p class="sub">Disponibles en Business, Enterprise, Healthcare y Edu, según los ajustes del workspace.</p>
+<div class="card"><ol>
+  <li>Barra lateral → Plugins → pestaña Skills.</li>
+  <li>Crear → Crear con chat, Crear con editor o Subir desde tu ordenador.</li>
+  <li>Describe tarea, entradas, pasos, formato de salida y controles de calidad.</li>
+  <li>Revisa el borrador y pulsa Instalar.</li>
+  <li>Úsala sola o con @mención; compártela con tu workspace.</li>
+</ol></div>
+<div class="note warn"><div class="ico">⚠️</div><div><h3>Ojo</h3><p>Revisa cualquier skill de terceros antes de subirla: puede incluir código.</p></div></div>
+
+<h2><span>06 |</span> Skills en Gemini</h2>
+<p class="sub">Cuatro sitios distintos; el formato <code>SKILL.md</code> es el mismo.</p>
+<div class="grid">
+  <div class="card"><h3>App de Gemini</h3><p>Página Skills en gemini.google.com o la app, o pídeselo en el chat.</p></div>
+  <div class="card"><h3>Workspace</h3><p>Skill builder en Docs y otras apps. No se sincronizan con la app: créalas en cada sitio.</p></div>
+  <div class="card"><h3>Gemini Enterprise</h3><p>Skills → + → Crear skill con Gemini, o sube un .md o .zip con un único SKILL.md.</p></div>
+  <div class="card"><h3>Gemini CLI</h3><p>Crea <code>~/.gemini/skills/mi-skill/SKILL.md</code>; la CLI las detecta sola.</p></div>
+</div>
+<div class="note warn"><div class="ico">⚠️</div><div><h3>Ojo en la UE</h3><p>Una página de ayuda de Google indicaba que las skills de la app de Gemini no estaban disponibles en el EEE, Suiza ni Reino Unido. Comprueba si te aparecen.</p></div></div>
+
+<h2><span>07 |</span> Fuentes oficiales</h2>
+<div class="card"><ul>
+  <li><a href="https://support.claude.com/en/articles/12512198-how-to-create-custom-skills">Claude: crear skills personalizadas</a></li>
+  <li><a href="https://claude.com/es/resources/articles/cowork-plugins">Anthropic: plugins en Cowork</a></li>
+  <li><a href="https://help.openai.com/en/articles/20001066">OpenAI: skills en ChatGPT</a></li>
+  <li><a href="https://help.openai.com/es-es/articles/20001143-chatgpt-workspace-agents-for-enterprise-and-business">OpenAI: agentes del área de trabajo</a></li>
+  <li><a href="https://workspaceupdates.googleblog.com/2026/09/skills-gemini-app-workspace.html">Google: skills en Gemini y Workspace</a></li>
+  <li><a href="https://support.google.com/gemini?p=pn_skills">Google: crear y gestionar skills en Gemini Apps</a></li>
+</ul></div>
+
+<footer>Proyecto personal, sin ánimo comercial. Los menús de cada plataforma cambian con frecuencia: comprueba la documentación oficial.</footer>
+</main>
+</body>
+</html>
