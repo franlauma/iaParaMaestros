@@ -4,61 +4,82 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<title>IA para maestros</title>
+<title>IA en el aula · Materiales para maestras</title>
 <style>
-:root{--blue:#1F2FE0;--navy:#2E3060;--gray:#5E6180;--body:#4A4D6A;--lav:#E4E5F5;--bg:#FFFFFF;--card:#fff}
+:root{--blue:#1F2FE0;--navy:#2A2D5A;--gray:#4A4D6A;--lav:#E4E5F5;--soft:#F2F3F6;--line:#B9BCD8}
 *{box-sizing:border-box}
 html{color-scheme:light}
-body{margin:0;background:var(--bg);color:var(--body);font-family:Arial,Helvetica,sans-serif;line-height:1.5;position:relative;min-height:100vh}
+body{margin:0;background:var(--lav);color:var(--navy);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,Helvetica,sans-serif;line-height:1.5;position:relative;min-height:100vh}
 .curve{position:fixed;left:0;bottom:0;width:260px;max-width:40vw;z-index:0;pointer-events:none}
-main{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:44px 20px 140px}
-.toplink{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#fff;border:2px solid var(--blue);border-radius:6px;padding:14px 18px;text-decoration:none;color:var(--navy)}
-.links{display:grid;gap:12px;margin-bottom:34px}
-.toplink.annex{background:var(--lav);margin-left:28px}
-.toplink.annex:hover,.toplink.annex:focus-visible{background:#d6d8ef}
-.toplink small{display:block;color:var(--gray);font-size:13px;letter-spacing:.04em;text-transform:uppercase}
-.toplink strong{display:block;color:var(--blue);font-size:clamp(18px,3vw,22px)}
-.toplink .arrow{flex:0 0 auto;background:var(--blue);color:#fff;font-weight:700;border-radius:6px;padding:8px 16px;font-size:15px}
-.toplink:hover,.toplink:focus-visible{background:var(--lav)}
-.toplink:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
-.btn{display:inline-block;font:inherit;font-weight:700;cursor:pointer;background:#fff;color:var(--blue);border:2px solid var(--blue);border-radius:6px;padding:10px 20px}
-.qrwrap{max-width:320px}
-.qrbox{background:var(--card);border:2px solid var(--blue);border-radius:12px;padding:18px;text-align:center;margin-top:14px}
+main{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:28px 16px 120px}
+a:focus-visible,.btn:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.hero{margin-bottom:22px}
+.hero .kicker{margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.hero h1{margin:0 0 6px;font-size:clamp(28px,6vw,42px);line-height:1.12;color:var(--navy)}
+.hero .lead{margin:0;font-size:17px;color:var(--gray)}
+
+.main-card{background:#fff;border:2px solid var(--blue);border-radius:14px;padding:22px 20px 24px;box-shadow:0 6px 0 var(--blue)}
+.main-card .tag{display:inline-block;background:var(--blue);color:#fff;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 12px}
+.main-card h2{margin:12px 0 6px;font-size:clamp(26px,6vw,38px);line-height:1.12;color:var(--blue)}
+.main-card p{margin:0 0 18px;color:var(--gray);font-size:17px;max-width:46ch}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;width:100%;background:var(--blue);color:#fff;font-weight:700;font-size:19px;text-decoration:none;border-radius:10px;padding:14px 24px}
+.cta:hover{background:#1824b8}
+.cta:focus-visible{outline-color:var(--navy)}
+
+.support{margin-top:36px}
+.support h2,.next h2{margin:0 0 12px;font-size:20px;color:var(--navy)}
+.support ul,.next ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.item{display:flex;align-items:center;gap:14px;min-height:64px;background:#fff;border:2px solid transparent;border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--navy)}
+.item:hover{border-color:var(--blue)}
+.item .txt{flex:1 1 auto;min-width:0}
+.item strong{display:block;color:var(--blue);font-size:17px;line-height:1.25}
+.item span.d{display:block;color:var(--gray);font-size:15px;margin-top:2px}
+.item .act{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 14px;border:2px solid var(--blue);border-radius:8px;color:var(--blue);font-weight:700;font-size:15px;background:#fff}
+.item:hover .act{background:var(--blue);color:#fff}
+
+.next{margin-top:30px}
+.next h2{font-size:15px;color:var(--gray);text-transform:uppercase;letter-spacing:.06em}
+.next ul{grid-template-columns:1fr 1fr}
+.soon{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--soft);border:1px dashed var(--line);border-radius:10px;padding:10px 14px;color:var(--gray);font-size:15px}
+.soon b{color:var(--navy)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-weight:700;cursor:pointer;background:#fff;color:var(--blue);border:2px solid var(--blue);border-radius:8px;padding:10px 20px;min-height:44px}
+.qrwrap{margin:30px 0 0}
+.qrbox{background:#fff;border:2px solid var(--blue);border-radius:12px;padding:18px;text-align:center;margin-top:14px}
 .qrbox[hidden]{display:none}
-.qrbox svg{width:100%;max-width:240px;height:auto;display:block;margin:0 auto 10px}
 .qrbox strong{color:var(--blue);display:block;font-size:17px}
 .qrbox .url{font-size:13px;color:var(--gray);word-break:break-all;margin:4px 0 8px}
-.qrbox a{font-size:13px;color:var(--blue)}
-.feedback{margin-top:56px;max-width:680px}
-.feedback h2{color:var(--navy);font-size:clamp(22px,4vw,30px);margin:0 0 6px;line-height:1.15}
-.feedback h2 span{color:var(--blue)}
-.feedback .sub{color:var(--gray);margin:0 0 18px;font-size:16px}
-.fbform{background:#fff;border:2px solid var(--blue);border-radius:6px;padding:18px 20px}
+.qrbox a{font-size:16px;color:var(--blue);display:inline-block;padding:10px 4px}
+.qrbox:not([hidden]){position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;border:0;border-radius:0;margin:0;padding:24px;overflow:auto;text-align:center}
+.qrbox .qrclose{position:absolute;top:16px;right:16px}
+.qrbox svg{width:min(86vw,70vh);max-width:none;height:auto;margin:0 auto 18px;display:block}
+.qrbox strong{font-size:clamp(24px,5vw,40px);color:var(--navy)}
+.qrbox .url{font-size:clamp(16px,3vw,24px);color:var(--navy);font-weight:700}
+
+.feedback{margin-top:44px;max-width:680px}
+.feedback h2{color:var(--navy);font-size:clamp(22px,4vw,28px);margin:0 0 6px;line-height:1.15}
+.feedback .sub{color:var(--gray);margin:0 0 16px;font-size:16px}
+.fbform{background:#fff;border:2px solid var(--blue);border-radius:10px;padding:18px 20px}
 .fbform label{display:block;color:var(--blue);font-weight:700;font-size:15px;margin:14px 0 6px}
 .fbform label:first-child{margin-top:0}
-.fbform select,.fbform textarea,.fbform input[type=text]{width:100%;font:inherit;font-size:16px;color:var(--navy);background:#fff;border:2px solid var(--blue);border-radius:6px;padding:10px 12px}
+.fbform select,.fbform textarea,.fbform input[type=text]{width:100%;font:inherit;font-size:16px;color:var(--navy);background:#fff;border:2px solid var(--blue);border-radius:8px;padding:10px 12px;min-height:44px}
 .fbform textarea{resize:vertical;min-height:120px}
-.fbform select:focus-visible,.fbform textarea:focus-visible,.fbform input:focus-visible{outline:3px solid var(--navy);outline-offset:1px}
-.fbform .hint{color:var(--gray);font-size:13px;margin:10px 0 0}
+.fbform .hint{color:var(--gray);font-size:14px;margin:10px 0 0}
 .fbform .btn.primary{background:var(--blue);color:#fff;margin-top:16px}
 .fbform .btn[disabled]{opacity:.6;cursor:default}
 .fbform .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 #fb-status{margin:12px 0 0;font-weight:700;font-size:15px;min-height:1.4em}
 #fb-status.ok{color:#0a7a3d}#fb-status.err{color:#b3261e}
-.hero{margin-bottom:28px}
-.hero h1{color:var(--navy);font-size:clamp(28px,5vw,40px);margin:0 0 6px;line-height:1.15}
-.hero .lead{color:var(--gray);margin:0;font-size:17px}
-.day-title{margin:22px 0 -4px;color:var(--navy);font-size:14px;letter-spacing:.06em;text-transform:uppercase}
-.toplink.soon,.toplink.soon:hover{background:#f4f4fa;border-color:#B9BCD8;cursor:default}
-.toplink.soon strong{color:var(--gray)}
-.toplink.soon .arrow{background:#B9BCD8;color:#fff}
-.qrwrap{max-width:none;margin:0 0 20px}
-.qrbox:not([hidden]){position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;border:0;border-radius:0;margin:0;padding:24px;overflow:auto;text-align:center}
-.qrbox .qrclose{position:absolute;top:16px;right:16px}
-.qrbox svg{width:min(86vw,70vh);max-width:none;height:auto;margin:0 auto 18px}
-.qrbox strong{font-size:clamp(24px,5vw,40px);color:var(--navy)}
-.qrbox .url{font-size:clamp(16px,3vw,24px);color:var(--navy);font-weight:700}
-.qrbox a{font-size:16px}
+
+@media (min-width:700px){
+  main{padding:48px 24px 140px}
+  .main-card{padding:34px 36px 36px}
+  .cta{width:auto;display:inline-flex;min-width:300px}
+  .support ul{grid-template-columns:1fr 1fr}
+  .support li:first-child{grid-column:1/-1}
+  .next ul{max-width:520px}
+}
+@media (max-width:420px){.item{flex-wrap:wrap}.item .act{width:100%}}
 @media print{.curve{display:none}}
 </style>
 </head>
@@ -67,37 +88,40 @@ main{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:44px 20p
 <main>
 
 <header class="hero">
-  <h1>IA para maestros</h1>
-  <p class="lead">Materiales de la ponencia, por días.</p>
+  <p class="kicker">IA en el aula · Formación para maestras</p>
+  <h1>IA para maestras</h1>
+  <p class="lead">Aquí tienes los materiales de la formación. Empieza por la presentación.</p>
 </header>
 
-<nav class="links" aria-label="Recursos">
-  <h2 class="day-title">Día 1</h2>
-  <a class="toplink" href="IA%20en%20el%20Aula%20%C2%B7%20D%C3%ADa%201.html">
-    <span><small>Presentación</small><strong>IA en el Aula · Día 1</strong></span>
-    <span class="arrow">Abrir →</span>
-  </a>
-  <a class="toplink annex" href="IA%20en%20el%20aula%20%C2%B7%20Anexo%20y%20cuaderno%20de%20trabajo.html">
-    <span><small>Anexo del Día 1</small><strong>IA en el aula · Anexo y cuaderno de trabajo</strong></span>
-    <span class="arrow">Abrir →</span>
-  </a>
+<section class="main-card" aria-labelledby="t-main">
+  <span class="tag">Día 1 · Presentación</span>
+  <h2 id="t-main">IA en el Aula · Día 1</h2>
+  <p>La presentación de la sesión, para seguirla desde tu móvil o tu portátil.</p>
+  <a class="cta" href="IA%20en%20el%20Aula%20%C2%B7%20D%C3%ADa%201.html">Abrir presentación <span aria-hidden="true">→</span></a>
+</section>
 
-  <h2 class="day-title">Para ampliar el Día 1</h2>
-  <a class="toplink" href="Guia_agentes_y_skills.docx" download>
-    <span><small>Guía en Word</small><strong>Cómo crear agentes y skills</strong></span>
-    <span class="arrow">Descargar ↓</span>
-  </a>
+<section class="support" aria-labelledby="t-support">
+  <h2 id="t-support">Materiales de apoyo del Día 1</h2>
+  <ul>
+    <li><a class="item" href="IA%20en%20el%20aula%20%C2%B7%20Anexo%20y%20cuaderno%20de%20trabajo.html">
+      <span class="txt"><strong>IA en el aula · Anexo y cuaderno de trabajo</strong><span class="d">Ejercicios y anotaciones para trabajar durante y después de la sesión.</span></span>
+      <span class="act">Abrir <span aria-hidden="true">→</span></span></a></li>
+    <li><a class="item" href="Guia_agentes_y_skills.docx" download>
+      <span class="txt"><strong>Cómo crear agentes y skills</strong><span class="d">Guía en Word, paso a paso, para crear los tuyos.</span></span>
+      <span class="act">Descargar <span aria-hidden="true">↓</span></span></a></li>
+    <li><a class="item" href="Prompts_taller_Dia1.docx" download>
+      <span class="txt"><strong>Prompts del taller</strong><span class="d">Documento Word con los prompts del taller, para copiar y adaptar.</span></span>
+      <span class="act">Descargar <span aria-hidden="true">↓</span></span></a></li>
+  </ul>
+</section>
 
-  <h2 class="day-title">Días 2 y 3</h2>
-  <div class="toplink soon" aria-disabled="true">
-    <span><small>Día 2</small><strong>Próximamente</strong></span>
-    <span class="arrow">Pendiente</span>
-  </div>
-  <div class="toplink soon" aria-disabled="true">
-    <span><small>Día 3</small><strong>Próximamente</strong></span>
-    <span class="arrow">Pendiente</span>
-  </div>
-</nav>
+<section class="next" aria-labelledby="t-next">
+  <h2 id="t-next">Días 2 y 3</h2>
+  <ul>
+    <li class="soon"><b>Día 2</b> <span>Próximamente</span></li>
+    <li class="soon"><b>Día 3</b> <span>Próximamente</span></li>
+  </ul>
+</section>
 
 <section class="qrwrap" aria-label="Código QR de la web">
   <button class="btn" type="button" id="qr-toggle" aria-expanded="false" aria-controls="qr-panel">Mostrar QR para compartir</button>
