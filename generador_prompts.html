@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generador de prompts</title>
+<style>
+:root{
+  --blue:#1F2FE0; --bg:#E4E5F5; --grey:#F2F3F6; --text:#2A2D5A; --muted:#4A4D6A;
+  --c-rol:#DCE2FF; --c-tarea:#FFE8C2; --c-contexto:#D3F0E0; --c-formato:#F7DBF3; --c-limites:#FFDCDC;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:1rem;line-height:1.5}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--text);outline-offset:2px;box-shadow:0 0 0 5px #fff}
+.wrap{max-width:1200px;margin:0 auto;padding:12px 16px 40px}
+header{padding:4px 0 12px}
+.back{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none;padding:0 4px}
+.back:hover{text-decoration:underline}
+h1{margin:4px 0 4px;font-size:1.75rem;line-height:1.2;color:var(--blue)}
+.sub{margin:0;color:var(--muted);font-size:1.05rem}
+.reminder{background:#fff;border:2px solid var(--text);border-radius:8px;padding:10px 14px;margin:12px 0;font-weight:600}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:12px 0}
+.toolbar .field{display:flex;flex-direction:column;gap:2px;flex:1 1 200px}
+.toolbar label{font-size:.875rem;font-weight:600;color:var(--muted)}
+select,textarea{font:inherit;color:var(--text);background:#fff;border:2px solid var(--muted);border-radius:8px}
+select{min-height:44px;padding:6px 10px;width:100%}
+.btn{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border-radius:8px;border:2px solid var(--blue);background:#fff;color:var(--blue);cursor:pointer}
+.btn:hover{background:var(--grey)}
+.btn.primary{background:var(--blue);color:#fff}
+.btn.primary:hover{background:#1824b8;border-color:#1824b8}
+.btn.danger{border-color:var(--muted);color:var(--text)}
+.notice{background:#FFF4CC;border:2px solid #8a6100;border-radius:8px;padding:10px 14px;margin:0 0 12px;color:#3d2c00}
+.notice[hidden]{display:none}
+.notice p{margin:0 0 8px}
+.notice .row{display:flex;gap:8px;flex-wrap:wrap}
+.layout{display:grid;gap:16px;grid-template-columns:1fr}
+.cards{display:grid;gap:14px;grid-template-columns:1fr;align-content:start}
+.card{background:#fff;border:2px solid var(--blue);border-radius:8px;padding:14px}
+.card h2{margin:0;font-size:1.125rem;display:flex;align-items:center;gap:10px}
+.num{flex:none;width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700}
+.hint{margin:6px 0 8px;color:var(--muted);font-size:.9375rem}
+textarea{width:100%;min-height:88px;padding:10px;resize:vertical;line-height:1.45}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font:inherit;font-size:.9375rem;min-height:44px;padding:6px 12px;border-radius:8px;border:1px solid var(--blue);background:var(--grey);color:var(--blue);cursor:pointer;text-align:left}
+.chip:hover{background:#e0e2f7}
+.preview{background:#fff;border:2px solid var(--blue);border-radius:8px;padding:14px}
+.preview h2{margin:0 0 6px;font-size:1.125rem}
+.counter{margin:0 0 10px;font-weight:600}
+.counter.warn{color:#7a1f00}
+.piece{border-radius:8px;padding:8px 10px;margin:0 0 8px;color:var(--text)}
+.piece .tag{display:block;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:2px}
+.piece .body{white-space:pre-wrap;overflow-wrap:anywhere}
+.piece.empty{background:transparent;border:2px dashed #9a9dbb}
+.piece.empty .body{color:var(--muted);font-style:italic}
+.p-rol{background:var(--c-rol)}.p-tarea{background:var(--c-tarea)}.p-contexto{background:var(--c-contexto)}.p-formato{background:var(--c-formato)}.p-limites{background:var(--c-limites)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.status{font-weight:600;color:var(--text);min-height:1.5em}
+#printPrompt{display:none}
+@media (min-width:1000px){
+  .layout{grid-template-columns:minmax(0,1fr) 420px;align-items:start}
+  .cards{grid-template-columns:1fr 1fr}
+  .preview{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}
+}
+@media print{
+  body{background:#fff}
+  .wrap>*{display:none!important}
+  .wrap>#printPrompt{display:block!important;white-space:pre-wrap;font-size:12pt;color:#000;line-height:1.5}
+  .wrap{padding:0;max-width:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="back" href="index.html">← Inicio</a>
+    <h1>Generador de prompts</h1>
+    <p class="sub">Rol + Tarea + Contexto + Formato + Límites. Siempre en este orden.</p>
+  </header>
+
+  <p class="reminder">No pongas nombres ni datos del alumnado. Revisa siempre lo que genere la IA antes de usarlo.</p>
+
+  <div class="toolbar">
+    <div class="field">
+      <label for="tpl">Plantilla por etapa</label>
+      <select id="tpl">
+        <option value="">Sin plantilla</option>
+        <option value="infantil">Infantil</option>
+        <option value="primaria">Primaria</option>
+        <option value="secundaria">Secundaria</option>
+        <option value="tea">Aula TEA</option>
+      </select>
+    </div>
+    <button class="btn" type="button" id="btnEjemplo">Cargar ejemplo</button>
+    <button class="btn danger" type="button" id="btnVaciar">Vaciar</button>
+  </div>
+
+  <div class="notice" id="notice" role="alert" hidden>
+    <p id="noticeText"></p>
+    <div class="row">
+      <button class="btn primary" type="button" id="noticeOk">Sobrescribir</button>
+      <button class="btn" type="button" id="noticeNo">Cancelar</button>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div class="cards" id="cards"></div>
+
+    <aside class="preview" aria-labelledby="prevTitle">
+      <h2 id="prevTitle">Vista previa</h2>
+      <p class="counter" id="counter" aria-live="polite"></p>
+      <div id="pieces"></div>
+      <div class="actions">
+        <button class="btn primary" type="button" id="btnCopiar">Copiar prompt</button>
+        <button class="btn" type="button" id="btnPrint">Imprimir</button>
+        <span class="status" id="status" role="status" aria-live="polite"></span>
+      </div>
+    </aside>
+  </div>
+  <div id="printPrompt"></div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var KEY = 'e4e_generador_prompts_v1';
+  var PIECES = [
+    {k:'rol', label:'Rol', hint:'Quién quieres que sea la IA. Una frase.', ph:'Eres maestro/a de Natural Science en Primaria', sep:'. ',
+      chips:['Eres maestro/a de…','Eres profesor/a de…','Eres especialista en PT/AL','Eres orientador/a educativo','Eres tutor/a de…']},
+    {k:'tarea', label:'Tarea', hint:'Qué debe hacer, con un verbo claro y el material.', ph:'Adapta este texto sobre las plantas', sep:'. ',
+      chips:['Adapta este texto…','Crea una actividad sobre…','Resume este texto en…','Genera preguntas sobre…','Reescribe una rúbrica para…','Propón una secuencia de…']},
+    {k:'contexto', label:'Contexto', hint:'Para quién y en qué situación: curso, nivel, necesidades, tiempo.', ph:'4.º de Primaria, nivel A2', sep:', ',
+      chips:['Curso: …','Nivel A2','NEE: …','Duración: 45 minutos','Grupo de 25 alumnos','Materia: …']},
+    {k:'formato', label:'Formato', hint:'Cómo quieres recibir la respuesta.', ph:'Texto, glosario y 5 preguntas tipo test', sep:', ',
+      chips:['Tabla','Lista numerada','3 niveles de dificultad','Preguntas tipo test','Para imprimir en A4','Texto, glosario y 5 preguntas']},
+    {k:'limites', label:'Límites', hint:'Lo que debe cumplir o evitar.', ph:'Frases cortas, sin modismos', sep:', ',
+      chips:['Frases cortas','Sin modismos','Sin datos personales del alumnado','Máximo X palabras','Todo en español','Si no sabes algo, dilo']}
+  ];
+  var TEMPLATES = {
+    infantil:{rol:'Eres maestro/a de Educación Infantil', contexto:'Alumnado de 5 años (3.º de Infantil), aprendizaje basado en juego y rutinas, sesión de 20 minutos'},
+    primaria:{rol:'Eres maestro/a de Primaria', contexto:'4.º de Primaria (9-10 años), nivel A2 de lectura, sesión de 45 minutos'},
+    secundaria:{rol:'Eres profesor/a de Secundaria', contexto:'2.º de ESO (13-14 años), grupo con ritmos distintos, sesión de 55 minutos'},
+    tea:{rol:'Eres especialista en Pedagogía Terapéutica (PT) en un aula TEA', contexto:'Alumnado con TEA: necesita anticipación, lenguaje literal y apoyos visuales; sesiones de 20 minutos'}
+  };
+  var EXAMPLE = {
+    rol:'Eres maestro/a de Natural Science en Primaria',
+    tarea:'Adapta este texto sobre las plantas',
+    contexto:'4.º de Primaria, nivel A2',
+    formato:'Texto, glosario y 5 preguntas tipo test',
+    limites:'Frases cortas, sin modismos'
+  };
+
+  var $ = function(id){ return document.getElementById(id); };
+  var fields = {};
+  var pending = null;     // acción pendiente de confirmar
+  var lastTpl = '';
+  var copyTimer = null;
+
+  // ---------- Construcción de tarjetas ----------
+  var cards = $('cards');
+  PIECES.forEach(function(p, i){
+    var card = document.createElement('section');
+    card.className = 'card';
+    var h = document.createElement('h2');
+    var n = document.createElement('span'); n.className = 'num'; n.textContent = String(i+1); n.setAttribute('aria-hidden','true');
+    var lab = document.createElement('label'); lab.setAttribute('for','f-'+p.k); lab.textContent = p.label;
+    h.appendChild(n); h.appendChild(lab);
+    var hint = document.createElement('p'); hint.className = 'hint'; hint.id = 'h-'+p.k; hint.textContent = p.hint;
+    var ta = document.createElement('textarea');
+    ta.id = 'f-'+p.k; ta.placeholder = 'Ej.: '+p.ph; ta.setAttribute('aria-describedby','h-'+p.k); ta.rows = 3;
+    ta.addEventListener('input', update);
+    fields[p.k] = ta;
+    var chips = document.createElement('div'); chips.className = 'chips';
+    chips.setAttribute('role','group'); chips.setAttribute('aria-label','Sugerencias para '+p.label);
+    p.chips.forEach(function(t){
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = t;
+      b.addEventListener('click', function(){ addChip(p, t); });
+      chips.appendChild(b);
+    });
+    card.appendChild(h); card.appendChild(hint); card.appendChild(ta); card.appendChild(chips);
+    cards.appendChild(card);
+  });
+
+  function addChip(p, t){
+    var ta = fields[p.k];
+    var v = t.replace(/…/g,' ');
+    var cur = ta.value;
+    if(!cur.trim()) ta.value = v;
+    else if(/\s$/.test(cur)) ta.value = cur + v;
+    else if(/[.,;:]$/.test(cur)) ta.value = cur + ' ' + v;
+    else ta.value = cur + p.sep + v;
+    ta.focus();
+    ta.setSelectionRange(ta.value.length, ta.value.length);
+    update();
+  }
+
+  // ---------- Estado ----------
+  function get(k){ return fields[k].value.trim(); }
+  function anyText(keys){ return keys.some(function(k){ return get(k) !== ''; }); }
+  function setAll(obj){ PIECES.forEach(function(p){ fields[p.k].value = obj[p.k] || ''; }); }
+
+  function save(){
+    try{
+      var data = {tpl: $('tpl').value};
+      PIECES.forEach(function(p){ data[p.k] = fields[p.k].value; });
+      localStorage.setItem(KEY, JSON.stringify(data));
+    }catch(e){}
+  }
+  function load(){
+    try{
+      var raw = localStorage.getItem(KEY);
+      if(!raw) return;
+      var d = JSON.parse(raw);
+      if(!d || typeof d !== 'object') return;
+      PIECES.forEach(function(p){ if(typeof d[p.k] === 'string') fields[p.k].value = d[p.k]; });
+      if(typeof d.tpl === 'string' && TEMPLATES[d.tpl]) $('tpl').value = d.tpl;
+    }catch(e){}
+  }
+
+  // ---------- Prompt ----------
+  function buildText(){
+    return PIECES.map(function(p){ return get(p.k); }).filter(Boolean).join('\n\n');
+  }
+
+  function update(){
+    var box = $('pieces');
+    box.textContent = '';
+    var missing = [];
+    PIECES.forEach(function(p){
+      var v = get(p.k);
+      var d = document.createElement('div');
+      var tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = p.label;
+      var body = document.createElement('span'); body.className = 'body';
+      if(v){ d.className = 'piece p-'+p.k; body.textContent = v; }
+      else { d.className = 'piece empty'; body.textContent = 'Falta esta pieza'; missing.push(p.label); }
+      d.appendChild(tag); d.appendChild(body);
+      box.appendChild(d);
+    });
+    var done = 5 - missing.length;
+    var c = $('counter');
+    c.textContent = done + ' de 5 piezas' + (missing.length ? '. Faltan: ' + missing.join(', ') + '.' : '. Prompt completo.');
+    c.className = 'counter' + (missing.length ? ' warn' : '');
+    $('printPrompt').textContent = buildText();
+    save();
+  }
+
+  // ---------- Avisos inline ----------
+  function ask(text, okLabel, action){
+    pending = action;
+    $('noticeText').textContent = text;
+    $('noticeOk').textContent = okLabel;
+    $('notice').hidden = false;
+    $('noticeOk').focus();
+  }
+  function closeNotice(){ pending = null; $('notice').hidden = true; }
+  $('noticeOk').addEventListener('click', function(){ var a = pending; closeNotice(); if(a) a(); });
+  $('noticeNo').addEventListener('click', function(){ closeNotice(); $('tpl').value = lastTpl; });
+
+  // ---------- Plantillas y acciones ----------
+  function applyTemplate(name){
+    var t = TEMPLATES[name]; if(!t) return;
+    fields.rol.value = t.rol; fields.contexto.value = t.contexto;
+    lastTpl = name; $('tpl').value = name; update();
+  }
+  $('tpl').addEventListener('change', function(){
+    var name = this.value;
+    if(!name){ lastTpl = ''; save(); return; }
+    if(anyText(['rol','contexto'])){
+      ask('Rol y Contexto ya tienen texto. ¿Sobrescribirlos con la plantilla de ' + this.options[this.selectedIndex].text + '?', 'Sobrescribir', function(){ applyTemplate(name); });
+    } else applyTemplate(name);
+  });
+  $('btnEjemplo').addEventListener('click', function(){
+    function run(){ setAll(EXAMPLE); $('tpl').value = ''; lastTpl = ''; update(); }
+    if(anyText(['rol','tarea','contexto','formato','limites'])) ask('Hay texto escrito. ¿Sustituirlo por el ejemplo?', 'Cargar ejemplo', run);
+    else run();
+  });
+  $('btnVaciar').addEventListener('click', function(){
+    closeNotice(); setAll({}); $('tpl').value = ''; lastTpl = '';
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    update();
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    setStatus('Borrador vaciado');
+  });
+
+  // ---------- Copiar ----------
+  function setStatus(msg){
+    var s = $('status'); s.textContent = msg;
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(function(){ s.textContent = ''; }, 2500);
+  }
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly','');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try{ ok = document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function done(ok){
+    var b = $('btnCopiar');
+    if(ok){
+      var missing = PIECES.filter(function(p){ return !get(p.k); }).length;
+      b.textContent = 'Copiado';
+      setStatus(missing ? 'Copiado. Ojo: faltan ' + missing + ' pieza' + (missing>1?'s':'') + '.' : 'Copiado');
+      setTimeout(function(){ b.textContent = 'Copiar prompt'; }, 2000);
+    } else setStatus('No se ha podido copiar. Selecciona el texto a mano.');
+  }
+  $('btnCopiar').addEventListener('click', function(){
+    var text = buildText();
+    if(!text){ setStatus('No hay nada que copiar'); return; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(fallbackCopy(text)); });
+    } else done(fallbackCopy(text));
+  });
+  $('btnPrint').addEventListener('click', function(){
+    if(!buildText()){ setStatus('No hay nada que imprimir'); return; }
+    window.print();
+  });
+
+  load();
+  lastTpl = $('tpl').value;
+  update();
+})();
+</script>
+</body>
+</html>
