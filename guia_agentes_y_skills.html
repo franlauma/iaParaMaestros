@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cómo crear agentes y skills · IA en el aula</title><style>
+:root{--blue:#1F2FE0;--bg:#E4E5F5;--gray:#F2F3F6;--text:#2A2D5A;--sec:#4A4D6A}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:1.0625rem;line-height:1.6}
+a{color:var(--blue)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--text);outline-offset:2px;box-shadow:0 0 0 5px #fff}
+.skip{position:absolute;left:-999px;top:0;background:#fff;color:var(--blue);padding:.75rem 1rem;z-index:10}
+.skip:focus{left:0}
+.topbar{background:#fff;border-bottom:2px solid var(--blue)}
+.topbar-in{max-width:68rem;margin:0 auto;padding:.5rem 1rem;display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;justify-content:space-between}
+.home{display:inline-flex;align-items:center;min-height:44px;padding:0 .25rem;font-weight:600;text-decoration:none}
+.home:hover{text-decoration:underline}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.5rem 1.1rem;border-radius:8px;border:2px solid var(--blue);background:var(--blue);color:#fff;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.btn:hover{background:#1824b8;border-color:#1824b8}
+.btn.alt{background:#fff;color:var(--blue)}
+.btn.alt:hover{background:var(--gray)}
+main{max-width:68rem;margin:0 auto;padding:1.25rem 1rem 3rem}
+.kicker{margin:0;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);font-size:.9rem}
+h1{font-size:clamp(1.75rem,6vw,2.6rem);line-height:1.15;margin:.25rem 0 .5rem}
+h2{font-size:clamp(1.3rem,4.5vw,1.7rem);line-height:1.25;margin:2.25rem 0 .25rem;scroll-margin-top:1rem}
+h3{font-size:1.1rem;margin:0 0 .4rem}
+.lead{color:var(--sec);margin:.25rem 0 1rem}
+.sub{color:var(--sec);margin:0 0 1.25rem}
+.card{background:#fff;border:2px solid var(--blue);border-radius:8px;padding:1rem 1.1rem}
+.card p{margin:.4rem 0}
+.card p:first-child{margin-top:0}
+.card p:last-child{margin-bottom:0}
+.grid{display:grid;gap:.9rem;margin:1rem 0;grid-template-columns:1fr}
+@media(min-width:42rem){.grid.c2{grid-template-columns:repeat(2,1fr)}.grid.c3{grid-template-columns:repeat(3,1fr)}.grid.c4{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:62rem){.grid.c4{grid-template-columns:repeat(4,1fr)}}
+.callout{border-left:8px solid var(--blue)}
+.callout h3{color:var(--blue)}
+ol.steps{list-style:none;counter-reset:s;margin:1rem 0;padding:0;display:grid;gap:.9rem;grid-template-columns:1fr}
+ol.steps>li{counter-increment:s;position:relative;padding-top:2.6rem}
+ol.steps>li::before{content:counter(s);position:absolute;top:.8rem;left:1.1rem;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.95rem}
+@media(min-width:62rem){ol.steps{grid-template-columns:repeat(var(--n,5),1fr)}}
+pre,code{font-family:Consolas,"Liberation Mono",Menlo,monospace}
+pre{background:var(--gray);border-left:6px solid var(--blue);margin:.5rem 0 0;padding:.9rem 1rem;overflow-x:auto;font-size:.95rem;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:0 6px 6px 0;color:var(--text)}
+.tree{white-space:pre;overflow-wrap:normal}
+.tablewrap{overflow-x:auto;margin:1rem 0}
+table.data{border-collapse:collapse;width:100%;min-width:40rem;background:#fff;border:2px solid var(--blue)}
+table.data th,table.data td{border:1px solid #9aa0e8;padding:.6rem .75rem;text-align:left;vertical-align:top}
+table.data th{background:var(--gray)}
+ol.src{padding-left:1.6rem}
+ol.src li{margin:.5rem 0;overflow-wrap:anywhere}
+ol.src a{display:inline-block;min-height:44px;line-height:1.6;padding:.35rem 0}
+nav.toc{margin:1rem 0}
+nav.toc ol{list-style:none;margin:.5rem 0 0;padding:0;display:grid;gap:.4rem;grid-template-columns:1fr}
+@media(min-width:42rem){nav.toc ol{grid-template-columns:repeat(2,1fr)}}
+nav.toc a{display:flex;align-items:center;min-height:44px;padding:.3rem .8rem;background:#fff;border:2px solid var(--blue);border-radius:8px;text-decoration:none;font-weight:600}
+nav.toc a:hover{background:var(--gray)}
+.ph{color:var(--blue);font-weight:700}
+.copyrow{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin-top:.75rem}
+.status{color:var(--text);font-weight:700;min-height:1.5rem}
+.footlink{margin-top:2rem;text-align:center}
+@media print{
+body{background:#fff;font-size:11pt}
+.topbar,.copyrow,.skip,nav.toc,.footlink .btn{display:none!important}
+.card{break-inside:avoid;border-color:#000}
+pre{border-left-color:#000;white-space:pre-wrap}
+a{color:#000}
+ol.src a::after{content:""}
+h2{break-after:avoid}
+.grid,ol.steps{display:block}
+.grid>*,ol.steps>li{margin-bottom:.6rem}
+}
+</style></head><body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="topbar"><div class="topbar-in"><a class="home" href="index.html">← Inicio</a><a class="btn" href="Guia_agentes_y_skills.docx" download>Descargar Word ↓</a></div></header>
+
+<main id="contenido"><p class="kicker">GUÍA PRÁCTICA</p><h1>Cómo crear agentes y skills</h1><p class="sub">Claude Cowork · ChatGPT (Work) · Gemini | Actualizada a 28 de noviembre de 2026</p>
+<div class="grid c3"><div class="card "><h3>Claude Cowork</h3><p>Agentes: subagentes dentro de un plugin.</p><p>Skills: carpeta con SKILL.md subida como ZIP.</p></div><div class="card "><h3>ChatGPT (Work)</h3><p>Agentes: pestaña Agentes del área de trabajo.</p><p>Skills: Plugins → pestaña Skills.</p></div><div class="card "><h3>Gemini</h3><p>Skills: página Skills de la app, Workspace o Gemini Enterprise.</p><p>Sustituyen poco a poco a los Gems.</p></div></div><div class="grid c2"><div class="card callout"><h3>Cómo leer esta guía</h3><p>Cada página es un paso a paso. Los menús cambian a menudo: si un nombre no coincide, busca la palabra clave (Agentes, Skills, Customize).</p></div><div class="card callout"><h3>Dato clave</h3><p>Las skills usan el formato abierto SKILL.md, así que casi siempre puedes llevarlas de una plataforma a otra.</p></div></div>
+<nav class="toc" aria-label="Índice de secciones"><strong>Índice</strong><ol>
+<li><a href="#sec1">01 | Skill, agente y plugin: tres piezas</a></li>
+<li><a href="#sec2">02 | Agentes en Claude Cowork</a></li>
+<li><a href="#sec3">03 | Agentes en Cowork: estructura y archivo</a></li>
+<li><a href="#sec4">04 | Agentes en ChatGPT (Work)</a></li>
+<li><a href="#sec5">05 | Skills en Claude Cowork</a></li>
+<li><a href="#sec6">06 | Skills en ChatGPT (Work)</a></li>
+<li><a href="#sec7">07 | Skills en Gemini</a></li>
+<li><a href="#sec8">08 | Gemini: de los Gems a las skills</a></li>
+<li><a href="#sec9">09 | Tu caso: del plugin del cole a E4e</a></li>
+<li><a href="#sec10">10 | Comparativa rápida</a></li>
+<li><a href="#sec11">11 | Fuentes consultadas</a></li>
+</ol></nav>
+<section aria-labelledby="sec1-h"><h2 id="sec1"><span id="sec1-h">01 | Skill, agente y plugin: tres piezas</span></h2>
+<p class="lead">No son lo mismo. Elegir bien evita construir de más.</p><div class="grid c3"><div class="card "><h3>Skill</h3><p>Instrucciones reutilizables en un SKILL.md: pasos, formato de salida y controles de calidad. La plataforma la carga cuando la tarea encaja.</p></div><div class="card "><h3>Agente</h3><p>Asistente especializado con su propio contexto, instrucciones y permisos de herramientas. Hace una parte del trabajo y devuelve el resultado.</p></div><div class="card "><h3>Plugin</h3><p>Paquete instalable que agrupa skills, agentes y conectores (integraciones con tus apps) para un trabajo o un rol concreto.</p></div></div><div class="grid c2"><div class="card callout"><h3>Error típico</h3><p>Una skill gigante que lo hace todo. Varias skills pequeñas y enfocadas se combinan mucho mejor.</p></div><div class="card callout"><h3>Regla práctica</h3><p>Empieza por una skill. Añade un agente solo cuando el trabajo sea lo bastante grande como para necesitar su propio contexto.</p></div></div>
+</section>
+<section aria-labelledby="sec2-h"><h2 id="sec2"><span id="sec2-h">02 | Agentes en Claude Cowork</span></h2>
+<p class="lead">Los agentes de Cowork son subagentes que viajan dentro de un plugin.</p><ol class="steps" style="--n:5"><li><div class="card "><h3>Define el trabajo</h3><p>Elige un flujo repetitivo con pasos claros, por ejemplo investigar → maquetar → revisar.</p></div></li><li><div class="card "><h3>Crea el plugin</h3><p>Una carpeta con skills/ y agents/ y, si hace falta, un manifiesto y un archivo de conectores.</p></div></li><li><div class="card "><h3>Escribe cada agente</h3><p>Un archivo .md por agente: nombre, descripción, herramientas permitidas e instrucciones.</p></div></li><li><div class="card "><h3>Súbelo a Cowork</h3><p>Comprime la carpeta y súbela desde Customize, o pide a Claude que lo cree con Plugin Create.</p></div></li><li><div class="card "><h3>Pruébalo</h3><p>Lanza una tarea real y ajusta la descripción de cada agente hasta que se invoque cuando toca.</p></div></li></ol><div class="grid c2"><div class="card callout"><h3>Ojo</h3><p>Los subagentes y los hooks solo se ejecutan en Cowork y Claude Code. En el chat normal aparecen en gris.</p></div><div class="card callout"><h3>Buena práctica</h3><p>Cada agente trabaja en su propia ventana de contexto con permisos independientes: dale solo las herramientas que necesita.</p></div></div><p class="lead"><em>Dónde se guardan: según el anuncio de lanzamiento, los plugins se guardan en local en tu equipo. La ruta exacta la ves desde Customize.</em></p>
+</section>
+<section aria-labelledby="sec3-h"><h2 id="sec3"><span id="sec3-h">03 | Agentes en Cowork: estructura y archivo</span></h2>
+<p class="lead">Así se ve un plugin con director + tres agentes (ejemplo para E4e).</p><div class="grid c2"><div class="card"><h3>Estructura del plugin</h3><pre class="tree" tabindex="0"><code>colegio-documentos/
+├── .claude-plugin/
+│ └── plugin.json (manifiesto)
+├── skills/
+│ └── director-documentos/
+│ └── SKILL.md
+├── agents/
+│ ├── investigador.md
+│ ├── maquetador.md
+│ └── revisor.md
+└── .mcp.json (conectores, opcional)</code></pre></div><div class="card"><h3>agents/investigador.md</h3><pre class="" tabindex="0"><code>---
+name: investigador
+description: Recopila datos técnicos fiables para
+documentos de E4e. Úsalo cuando el director
+pida fuentes.
+tools: Read, Write, WebSearch, WebFetch
+---
+Eres el investigador de E4e.
+1. Lee brief.md en la carpeta de trabajo.
+2. Busca fichas de fabricante y normativa.
+3. Escribe fuentes.md indicando el origen de
+cada dato. No inventes cifras.</code></pre></div></div><div class="grid c2"><div class="card callout"><h3>Ojo</h3><p>Los nombres del campo tools pueden variar según la versión. Copia el formato de un plugin oficial (repositorio anthropics/knowledge-work-plugins).</p></div><div class="card callout"><h3>Tu caso</h3><p>director-documentos pasa a SKILL.md; investigador, maquetador y revisor son tres archivos dentro de agents/.</p></div></div>
+</section>
+<section aria-labelledby="sec4-h"><h2 id="sec4"><span id="sec4-h">04 | Agentes en ChatGPT (Work)</span></h2>
+<p class="lead">Se llaman agentes del área de trabajo y son la evolución de los GPTs.</p><ol class="steps" style="--n:5"><li><div class="card "><h3>Abre Agentes</h3><p>En la barra lateral de ChatGPT, pestaña Agentes.</p></div></li><li><div class="card "><h3>Punto de partida</h3><p>Explorar plantillas → Usar plantilla, o Crear y describir lo que quieres. También puedes empezar en blanco.</p></div></li><li><div class="card "><h3>Revisa el plan</h3><p>ChatGPT propone un borrador. Edítalo y pulsa Crear este agente.</p></div></li><li><div class="card "><h3>Configura</h3><p>En el constructor añade herramientas, apps, MCP personalizados, skills y archivos.</p></div></li><li><div class="card "><h3>Crea y comparte</h3><p>Pulsa Crear (arriba a la derecha). Úsalo en ChatGPT o añádelo a canales de Slack.</p></div></li></ol><div class="grid c2"><div class="card callout"><h3>Ojo</h3><p>Es una vista previa de investigación en los planes Business, Enterprise, Edu y Teachers. Si no ves la pestaña Agentes, tu plan o tu administrador no la han activado.</p></div><div class="card callout"><h3>Truco</h3><p>Describe el flujo o adjunta un archivo y ChatGPT lo convierte en agente. Mientras tanto, los GPTs siguen disponibles.</p></div></div>
+</section>
+<section aria-labelledby="sec5-h"><h2 id="sec5"><span id="sec5-h">05 | Skills en Claude Cowork</span></h2>
+<p class="lead">Una skill es una carpeta con un SKILL.md. Funciona en chat y en Cowork.</p><ol class="steps" style="--n:5"><li><div class="card "><h3>Escribe SKILL.md</h3><p>Cabecera con name y description (máx. 200 caracteres) y debajo las instrucciones paso a paso.</p></div></li><li><div class="card "><h3>Añade recursos</h3><p>Opcional: archivos de referencia, ejemplos y scripts en la misma carpeta.</p></div></li><li><div class="card "><h3>Comprime</h3><p>ZIP con la carpeta de la skill como raíz: mi-skill.zip → mi-skill/SKILL.md.</p></div></li><li><div class="card "><h3>Súbela</h3><p>Customize → Skills → + → Crear skill → Subir una skill.</p></div></li><li><div class="card "><h3>Actívala y prueba</h3><p>Enciende el interruptor y lanza prompts que deberían dispararla. Itera la description.</p></div></li></ol><div class="grid c2"><div class="card callout"><h3>Ojo</h3><p>Necesita la ejecución de código activada. Evita ZIPs con los archivos sueltos en la raíz. Las skills subidas son privadas hasta que las compartes.</p></div><div class="card callout"><h3>Atajos</h3><p>Pídele a Claude que la redacte, o usa «Grabar una skill» en Cowork para Mac (Pro, Max y Team; no está en Windows).</p></div></div>
+</section>
+<section aria-labelledby="sec6-h"><h2 id="sec6"><span id="sec6-h">06 | Skills en ChatGPT (Work)</span></h2>
+<p class="lead">Disponibles en Business, Enterprise, Healthcare y Edu, según los ajustes del workspace.</p><ol class="steps" style="--n:5"><li><div class="card "><h3>Entra en Skills</h3><p>Barra lateral → Plugins → pestaña Skills.</p></div></li><li><div class="card "><h3>Elige cómo crearla</h3><p>Crear → Crear con chat, Crear con editor o Subir desde tu ordenador.</p></div></li><li><div class="card "><h3>Describe el trabajo</h3><p>Para qué sirve, entradas, pasos, formato de salida y controles de calidad.</p></div></li><li><div class="card "><h3>Revisa e instala</h3><p>ChatGPT muestra un borrador. Ajústalo y pulsa Instalar.</p></div></li><li><div class="card "><h3>Úsala y compártela</h3><p>Se usa sola cuando encaja o con @mención. Compártela con personas, grupos o todo el workspace.</p></div></li></ol><div class="grid c2"><div class="card callout"><h3>Ojo</h3><p>Revisa cualquier skill descargada de terceros antes de subirla: puede incluir instrucciones, archivos y código.</p></div><div class="card callout"><h3>Truco</h3><p>Empieza un chat con «Créame una skill que…». ChatGPT usa su skill-creator y te hace preguntas.</p></div></div>
+</section>
+<section aria-labelledby="sec7-h"><h2 id="sec7"><span id="sec7-h">07 | Skills en Gemini</span></h2>
+<p class="lead">Cuatro sitios distintos. El formato SKILL.md es el mismo en todos.</p><div class="grid c4"><div class="card "><h3>App de Gemini</h3><p>En gemini.google.com, app móvil o Mac: página Skills, o pídeselo en el chat («Crea una skill que…»).</p></div><div class="card "><h3>Workspace</h3><p>Skill builder dentro de Docs y otras apps. No se sincronizan con la app de Gemini: créalas en cada sitio.</p></div><div class="card "><h3>Gemini Enterprise</h3><p>Skills → icono + → Crear skill con Gemini, o sube un .md/.zip. El ZIP lleva un único SKILL.md; description de 1 a 1.024 caracteres.</p></div><div class="card "><h3>Gemini CLI</h3><p>Crea ~/.gemini/skills/mi-skill/SKILL.md. La CLI las detecta sola y /skills las lista.</p></div></div><div class="grid c2"><div class="card callout"><h3>Ojo en la UE</h3><p>Una página de ayuda de Google dice que las skills de la app no estaban disponibles en el EEE, Suiza y Reino Unido. Si no ves Skills, prueba Workspace, Gemini Enterprise o la CLI.</p></div><div class="card callout"><h3>Truco</h3><p>Puedes copiar a Gemini una skill hecha para otra plataforma, porque usa el estándar abierto SKILL.md.</p></div></div>
+</section>
+<section aria-labelledby="sec8-h"><h2 id="sec8"><span id="sec8-h">08 | Gemini: de los Gems a las skills</span></h2>
+<p class="lead">Las skills sustituyen a los Gems. Estas son las fechas anunciadas por Google.</p><ol class="steps" style="--n:4"><li><div class="card "><h3>5 oct 2026</h3><p>Empieza el despliegue de skills en Workspace.</p></div></li><li><div class="card "><h3>13 oct 2026</h3><p>Empieza el despliegue en la app de Gemini.</p></div></li><li><div class="card "><h3>17 nov 2026</h3><p>Los Gems pasan al panel de Ajustes, pero aún se pueden usar.</p></div></li><li><div class="card "><h3>1 mar 2027 (como pronto)</h3><p>Empresas: se retiran los Gems y se migran a skills en borrador. Educación: 1 jun 2027.</p></div></li></ol><div class="grid c2"><div class="card callout"><h3>Ojo</h3><p>En Gemini Enterprise las skills no se pueden usar con agentes y solo ejecutan Python y Bash.</p></div><div class="card callout"><h3>Mejor ahora</h3><p>Recrea tus Gems como skills a mano en vez de esperar a la migración automática.</p></div></div>
+</section>
+<section aria-labelledby="sec9-h"><h2 id="sec9"><span id="sec9-h">09 | Tu caso: del plugin del cole a E4e</span></h2>
+<p class="lead">Cómo llevar director + investigador + maquetador + revisor a cada plataforma.</p><div class="grid c3"><div class="card "><h3>Claude Cowork</h3><p>director-documentos → SKILL.md.</p><p>investigador, maquetador y revisor → tres archivos en agents/ del plugin.</p></div><div class="card "><h3>ChatGPT (Work)</h3><p>Un agente del área de trabajo con las instrucciones del director.</p><p>Skills aparte para plantilla, logo y checklist de revisión.</p></div><div class="card "><h3>Gemini</h3><p>Una skill con el flujo completo y la checklist.</p><p>Los cuatro pasos los haces en un solo chat, sin subagentes.</p></div></div><div class="grid c2"><div class="card callout"><h3>Ojo</h3><p>Los agentes no se portan igual: en Cowork son subagentes del plugin y en ChatGPT agentes del área de trabajo. Hay que recrearlos en cada sitio.</p></div><div class="card callout"><h3>Lo que sí se reutiliza</h3><p>El mismo SKILL.md sirve en las tres plataformas. Solo cambia cómo lo subes.</p></div></div>
+</section>
+<section aria-labelledby="sec10-h"><h2 id="sec10"><span id="sec10-h">10 | Comparativa rápida</span></h2>
+<p class="lead">De un vistazo: dónde se crea cada cosa.</p><div class="tablewrap" tabindex="0" role="region" aria-label="Tabla comparativa"><table class="data"><tr><th scope="col">Plataforma</th><th scope="col">Agentes</th><th scope="col">Skills</th><th scope="col">Formato</th></tr><tr><th scope="row">Claude Cowork</th><td>Subagentes dentro de un plugin (agents/*.md)</td><td>Customize → Skills → subir ZIP, o pedírselo a Claude</td><td>SKILL.md en carpeta (ZIP)</td></tr><tr><th scope="row">ChatGPT (Work)</th><td>Agentes del área de trabajo: pestaña Agentes → Crear</td><td>Plugins → Skills → Crear (chat, editor o subir)</td><td>SKILL.md / editor de skills</td></tr><tr><th scope="row">Gemini</th><td>No hay subagentes equivalentes; Gemini Enterprise tiene flujos de agente aparte</td><td>App, Workspace, Gemini Enterprise o CLI (~/.gemini/skills)</td><td>SKILL.md (.md o .zip)</td></tr></table></div>
+</section>
+<section aria-labelledby="sec11-h"><h2 id="sec11"><span id="sec11-h">11 | Fuentes consultadas</span></h2>
+<p class="lead">Documentación oficial y guías, revisadas el 28 de noviembre de 2026.</p><ol class="src"><li><strong>Claude: cómo crear skills personalizadas:</strong> <a href="https://support.claude.com/en/articles/12512198-how-to-create-custom-skills">https://support.claude.com/en/articles/12512198-how-to-create-custom-skills</a></li><li><strong>Claude: usar skills:</strong> <a href="https://support.claude.com/en/articles/12512180-get-started-with-claude-skills">https://support.claude.com/en/articles/12512180-get-started-with-claude-skills</a></li><li><strong>Anthropic: plugins en Cowork:</strong> <a href="https://claude.com/es/resources/articles/cowork-plugins">https://claude.com/es/resources/articles/cowork-plugins</a></li><li><strong>Anthropic: guía de plugins para Cowork:</strong> <a href="https://claude.com/es/resources/guides/claude-cowork-product-guide/extending-claude-cowork-with-plugins">https://claude.com/es/resources/guides/claude-cowork-product-guide/extending-claude-cowork-with-plugins</a></li><li><strong>OpenAI: agentes del área de trabajo (anuncio):</strong> <a href="https://openai.com/es-ES/index/introducing-workspace-agents-in-chatgpt/">https://openai.com/es-ES/index/introducing-workspace-agents-in-chatgpt/</a></li><li><strong>OpenAI: crear y gestionar agentes del área de trabajo:</strong> <a href="https://help.openai.com/es-es/articles/20001143-chatgpt-workspace-agents-for-enterprise-and-business">https://help.openai.com/es-es/articles/20001143-chatgpt-workspace-agents-for-enterprise-and-business</a></li><li><strong>OpenAI: skills en ChatGPT:</strong> <a href="https://help.openai.com/en/articles/20001066">https://help.openai.com/en/articles/20001066</a></li><li><strong>OpenAI Academy: skills:</strong> <a href="https://academy.openai.com/public/clubs/work-users-ynjqu/resources/skills">https://academy.openai.com/public/clubs/work-users-ynjqu/resources/skills</a></li><li><strong>Google: skills en la app de Gemini y Workspace:</strong> <a href="https://workspaceupdates.googleblog.com/2026/09/skills-gemini-app-workspace.html">https://workspaceupdates.googleblog.com/2026/09/skills-gemini-app-workspace.html</a></li><li><strong>Google: crear y gestionar skills en Gemini Apps:</strong> <a href="https://support.google.com/gemini?p=pn_skills">https://support.google.com/gemini?p=pn_skills</a></li><li><strong>Google Cloud: skills en Gemini Enterprise:</strong> <a href="https://docs.cloud.google.com/gemini/enterprise/docs/skills">https://docs.cloud.google.com/gemini/enterprise/docs/skills</a></li><li><strong>Google Codelabs: habilidades de agente para Gemini CLI:</strong> <a href="https://codelabs.developers.google.com/gemini-cli/how-to-create-agent-skills-for-gemini-cli?hl=es-419">https://codelabs.developers.google.com/gemini-cli/how-to-create-agent-skills-for-gemini-cli?hl=es-419</a></li></ol>
+</section>
+<section id="texto-final" class="card" style="margin-top:2.25rem" aria-label="Texto adicional al final del Word"><p>Agenda visual</p><p>Consejo (utiliza canvas o artifact para hacer elementos
+interactivos)</p><p>Crea una agenda visual del día para proyectar en el aula de Infantil
+o Primaria, útil para anticipar la jornada.</p><p>Cómo funciona:</p><ol type="1">
+<li><p>Configuración: hasta 8 actividades, cada una con hora de inicio,
+nombre y un emoji elegido de una lista. Viene rellena con: 9:00
+Asamblea, 9:30 Lengua, 10:30 Matemáticas, 11:15 Recreo, 11:45 Inglés,
+12:45 Plástica, 13:30 Salida.</p></li>
+<li><p>Modo clase: las actividades en fila, como tarjetas grandes con su
+emoji. La actividad actual, según la hora del dispositivo, se ve más
+grande y con un borde brillante; las ya hechas aparecen atenuadas con un
+✓.</p></li>
+<li><p>Arriba: «Ahora» y «Después», y cuántos minutos faltan para el
+cambio.</p></li>
+<li><p>Botón «Cambio de planes» para marcar una actividad con un símbolo
+y un texto corto (por ejemplo «Hoy no hay recreo en el patio»).</p></li>
+<li><p>Diseño: tarjetas muy grandes, colores suaves y contrastados,
+letra en mayúsculas para Infantil. Todo en español, sin enlaces
+externos. </p></li>
+</ol><p>De los dos dosieres de Kumubox tienes material directo para elevar el
+nivel del seminario en el <strong>CEIPSO Batalla de Brunete</strong>
+(Infantil, Primaria, ESO y aulas TEA/inclusión), demostrando en vivo
+flujos que van mucho más allá de "pedirle un texto a ChatGPT".</p><p>Aquí tienes las ideas tangibles y los prompts exactos extraídos y
+adaptados para lucirte en las tres sesiones:</p><p><strong>Sesión 1 (1 de diciembre): Contexto, Privacidad y DUA sin
+datos reales</strong></p><p><strong>Demostración en vivo:</strong> Cómo generar materiales
+adaptados y evaluaciones metacognitivas manteniendo el rigor curricular
+y cumpliendo el RGPD (usando solo números de lista o contextos
+anonimizados).</p><ol type="1">
+<li><p><strong>Escalera de textos DUA</strong></p>
+<ul>
+<li><p><strong>Prompt listo para copiar:</strong></p></li>
+</ul></li>
+</ol><p>Escribe una escalera de textos para [CURSO] sobre [TEMA]: el mismo
+contenido en versión base, versión con apoyos (vocabulario, estructura,
+ideas clave) y versión enriquecida, manteniendo el mismo objetivo de
+comprensión y unas preguntas comunes.</p><ol start="2" type="1">
+<li><p><strong>Evaluación metacognitiva</strong></p>
+<ul>
+<li><p><strong>Por qué funciona en la ponencia:</strong> Enseña al
+claustro a usar la IA para medir no solo si el alumno acierta, sino si
+sabe <em>por qué</em> acierta o si adivina.</p></li>
+<li><p><strong>Prompt listo para copiar:</strong></p></li>
+</ul></li>
+</ol><p>Diseña una actividad «confidence gap» para [CURSO] sobre [TEMA]: el
+alumnado anota cuánto cree que sabe antes de la tarea y lo compara
+después con lo que ha conseguido. Incluye la tarea concreta, la tabla de
+registro, preguntas de análisis y un cierre breve de metacognición.</p><p><strong>Sesión 2 (26 de enero): Apps interactivas sin código (Canva
+Programar / Artifacts) y Apoyos Visuales</strong></p><ol type="1">
+<li><p><strong>Para Infantil y Aula TEA: Agenda visual del día (App
+24)</strong></p>
+<ul>
+<li><p><strong>Por qué funciona en la ponencia:</strong> Impacto visual
+inmediato para los tutores de Infantil y especialistas de Pedagogía
+Terapéutica / Audición y Lenguaje. Incluye botón de "Cambio de planes"
+para anticipación.</p></li>
+<li><p><strong>Prompt listo para copiar:</strong></p></li>
+</ul></li>
+</ol><p>Crea una agenda visual del día para proyectar en el aula de Infantil
+o Primaria, útil para anticipar la jornada. Cómo funciona:</p><ol type="1">
+<li><p>Configuración: hasta 8 actividades, cada una con hora de inicio,
+nombre y un emoji elegido de una lista. Viene rellena con: 9:00
+Asamblea, 9:30 Lengua, 10:30 Matemáticas, 11:15 Recreo, 11:45 Inglés,
+12:45 Plástica, 13:30 Salida.</p></li>
+<li><p>Modo clase: las actividades en fila, como tarjetas grandes con su
+emoji. La actividad actual, según la hora del dispositivo, se ve más
+grande y con un borde brillante; las ya hechas aparecen atenuadas con un
+✓.</p></li>
+<li><p>Arriba: «Ahora» y «Después», y cuántos minutos faltan para el
+cambio.</p></li>
+<li><p>Botón «Cambio de planes» para marcar una actividad con un símbolo
+y un texto corto (por ejemplo «Hoy no hay recreo en el patio»). Diseño:
+tarjetas muy grandes, colores suaves y contrastados, letra en mayúsculas
+para Infantil. Todo en español, sin enlaces externos.</p></li>
+</ol><ol start="2" type="1">
+<li><p><strong>Para ESO y Primaria (con recogida de datos en tiempo
+real): Pregunta bisagra con confianza (App 12)</strong></p>
+<ul>
+<li><p><strong>Por qué funciona en la ponencia:</strong> Puedes
+proyectar el QR en la pantalla, pedir a los propios profesores
+asistentes que respondan desde sus móviles como si fueran alumnos y
+mostrar en vivo cómo se rellena la hoja de datos de Canva sin recoger ni
+un solo nombre.</p></li>
+<li><p><strong>Prompt listo para copiar:</strong></p></li>
+</ul></li>
+</ol><p>Crea una pregunta bisagra para comprobar la comprensión a mitad de
+clase, para 1.º o 2.º de ESO. Cada alumno responde desde su dispositivo.
+Cómo funciona:</p><ol type="1">
+<li><p>Botón «Modo docente (sin contraseña)» para escribir la pregunta y
+4 opciones y marcar la correcta. Viene rellena con: «¿Qué fracción es
+mayor?» y las opciones 3/4 (correcta), 2/3, 5/8 y 7/12.</p></li>
+<li><p>Modo alumno: desplegable con el número de lista (1-30), la
+pregunta, las 4 opciones en botones grandes y la pregunta «¿Cómo de
+seguro estás?» con tres botones: «Lo sé seguro», «Creo que sí», «Lo he
+adivinado».</p></li>
+<li><p>Botón Enviar. Mensaje «Respuesta enviada». La app no dice al
+alumno si ha acertado: lo comentamos después en clase. Datos: guarda
+cada envío en la hoja de datos con estas columnas: Fecha y hora | Número
+de lista | Pregunta | Respuesta | ¿Correcta? (Sí/No) | Seguridad.
+Diseño: limpio, letra grande, una sola pantalla. Todo en español, sin
+enlaces externos.</p></li>
+</ol><ol start="3" type="1">
+<li><p><strong>Para Inglés Ordena el diálogo (App 36)</strong></p>
+<ul>
+<li><p><strong>Prompt listo para copiar:</strong></p></li>
+</ul></li>
+</ol><p>Create an activity to put a short dialogue in order, for English
+learners aged 10-12 (A1-A2). It will be used on a tablet or the
+interactive whiteboard. How it works:</p><ol type="1">
+<li><p>The 6 lines of the dialogue appear in random order, each on a
+card with its speaker (A or B).</p></li>
+<li><p>Students order them with ↑ and ↓ buttons (no dragging). Button
+Check: correct cards turn green, the rest orange, without showing the
+solution. Making mistakes does not end the activity.</p></li>
+<li><p>When it is correct, a «Read in pairs» mode shows the dialogue
+with A in blue and B in orange, in big letters.</p></li>
+<li><p>Button «Start again», which shuffles the cards. Dialogue (in this
+order): A: Hi! What can I get you? B: Can I have a hot chocolate,
+please? A: Sure. Small or large? B: Large, please. How much is it? A:
+It's three pounds fifty. B: Here you are. Thank you! Design: café style,
+warm colours, big letters. Instructions in simple English. No external
+links.</p></li>
+</ol><p><strong>Sesión 3: Evaluación, Convivencia y Repositorio del
+Centro</strong></p><ol type="1">
+<li><p><strong>Rúbrica de exposición oral para el móvil del docente (App
+13)</strong></p>
+<ul>
+<li><p><strong>Prompt listo para copiar:</strong></p></li>
+</ul></li>
+</ol><p>Crea una rúbrica interactiva para que el docente evalúe exposiciones
+orales desde el móvil. Cómo funciona:</p><ol type="1">
+<li><p>Arriba, desplegable con el número de lista (1-30).</p></li>
+<li><p>Cinco criterios, cada uno con 4 niveles en botones: 1 Inicial, 2
+En proceso, 3 Conseguido y 4 Excelente. Al pulsar un nivel se muestra su
+descripción. Contenido. Nivel 4: información correcta, completa y con
+ejemplos. Nivel 1: información escasa o con errores. Organización. Nivel
+4: introducción, desarrollo y cierre claros. Nivel 1: ideas
+desordenadas. Expresión oral. Nivel 4: voz clara, ritmo adecuado, mira
+al público. Nivel 1: lee todo el tiempo o no se le oye. Apoyo visual.
+Nivel 4: imágenes y poco texto que ayudan a entender. Nivel 1: sin apoyo
+o con texto excesivo. Tiempo. Nivel 4: se ajusta al tiempo acordado.
+Nivel 1: muy por debajo o muy por encima. Redacta tú los niveles 2 y 3
+de cada criterio, en una frase.</p></li>
+<li><p>La nota sobre 10 se calcula sola (suma de niveles ÷ 20 × 10, con
+un decimal) y se ve siempre abajo.</p></li>
+<li><p>Campo «Comentario para el alumno» (máximo 200 caracteres) y botón
+Guardar, que deja la rúbrica lista para el siguiente. Datos: guarda cada
+evaluación en la hoja de datos con estas columnas: Fecha y hora | Número
+de lista | Contenido | Organización | Expresión | Apoyo visual | Tiempo
+| Nota | Comentario. Diseño: pensado para el móvil, botones grandes,
+colores suaves. Todo en español.</p></li>
+</ol><ol start="2" type="1">
+<li><p><strong>Traductor de rúbricas al lenguaje del
+alumnado</strong></p>
+<ul>
+<li><p><strong>Por qué funciona en la ponencia:</strong> Permite coger
+los criterios LOMLOE oficiales del centro y convertirlos en una diana de
+autoevaluación comprensible («Lo consigo si...») en un clic.</p></li>
+<li><p><strong>Prompt listo para copiar:</strong></p></li>
+</ul></li>
+</ol><p>Reescribe la rúbrica de [TAREA] sobre [TEMA] para [CURSO] en lenguaje
+del alumnado: los mismos criterios, pero en primera persona («Lo consigo
+si...»), con una escala visual sencilla de tres niveles y un diseño
+pensado para autoevaluarse y coevaluarse.</p><p><strong>3 consejos técnicos clave para darles en la
+charla</strong></p><ol type="1">
+<li><p><strong>Regla de iteración sin romper el código:</strong> Cuando
+modifiquen una app en Canva Programar o Artifacts, deben pedir
+<strong>un solo cambio por mensaje</strong> y terminar siempre con la
+frase: <em>"No cambies nada más"</em> (y guardar la URL publicada,
+porque si borran el chat se despublica la web).</p></li>
+<li><p><strong>Privacidad por diseño:</strong> Nunca pedir nombre y
+apellidos en formularios o apps de aula; usar siempre
+<strong>desplegables con número de lista (1-30), pseudonombres</strong>
+o avatares de animales en Infantil.</p></li>
+<li><p><strong>Auditoría humana obligatoria:</strong> Si piden fichas
+imprimibles como imagen (A4), la IA suele mezclar soluciones en la misma
+hoja, cometer erratas de texto o fallar en cálculos matemáticos (como en
+el ejemplo del PDF donde <span class="math inline">8 × 5</span> se
+emparejaba con <span class="math inline">32</span>). Hay que exigir
+siempre <em>"soluciones en página aparte"</em> y revisar antes de
+proyectar o imprimir.</p></li>
+</ol></section>
+</main></body></html>

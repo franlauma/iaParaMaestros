@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Prompts del taller · IA en el aula</title><style>
+:root{--blue:#1F2FE0;--bg:#E4E5F5;--gray:#F2F3F6;--text:#2A2D5A;--sec:#4A4D6A}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:1.0625rem;line-height:1.6}
+a{color:var(--blue)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--text);outline-offset:2px;box-shadow:0 0 0 5px #fff}
+.skip{position:absolute;left:-999px;top:0;background:#fff;color:var(--blue);padding:.75rem 1rem;z-index:10}
+.skip:focus{left:0}
+.topbar{background:#fff;border-bottom:2px solid var(--blue)}
+.topbar-in{max-width:68rem;margin:0 auto;padding:.5rem 1rem;display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;justify-content:space-between}
+.home{display:inline-flex;align-items:center;min-height:44px;padding:0 .25rem;font-weight:600;text-decoration:none}
+.home:hover{text-decoration:underline}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.5rem 1.1rem;border-radius:8px;border:2px solid var(--blue);background:var(--blue);color:#fff;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.btn:hover{background:#1824b8;border-color:#1824b8}
+.btn.alt{background:#fff;color:var(--blue)}
+.btn.alt:hover{background:var(--gray)}
+main{max-width:68rem;margin:0 auto;padding:1.25rem 1rem 3rem}
+.kicker{margin:0;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);font-size:.9rem}
+h1{font-size:clamp(1.75rem,6vw,2.6rem);line-height:1.15;margin:.25rem 0 .5rem}
+h2{font-size:clamp(1.3rem,4.5vw,1.7rem);line-height:1.25;margin:2.25rem 0 .25rem;scroll-margin-top:1rem}
+h3{font-size:1.1rem;margin:0 0 .4rem}
+.lead{color:var(--sec);margin:.25rem 0 1rem}
+.sub{color:var(--sec);margin:0 0 1.25rem}
+.card{background:#fff;border:2px solid var(--blue);border-radius:8px;padding:1rem 1.1rem}
+.card p{margin:.4rem 0}
+.card p:first-child{margin-top:0}
+.card p:last-child{margin-bottom:0}
+.grid{display:grid;gap:.9rem;margin:1rem 0;grid-template-columns:1fr}
+@media(min-width:42rem){.grid.c2{grid-template-columns:repeat(2,1fr)}.grid.c3{grid-template-columns:repeat(3,1fr)}.grid.c4{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:62rem){.grid.c4{grid-template-columns:repeat(4,1fr)}}
+.callout{border-left:8px solid var(--blue)}
+.callout h3{color:var(--blue)}
+ol.steps{list-style:none;counter-reset:s;margin:1rem 0;padding:0;display:grid;gap:.9rem;grid-template-columns:1fr}
+ol.steps>li{counter-increment:s;position:relative;padding-top:2.6rem}
+ol.steps>li::before{content:counter(s);position:absolute;top:.8rem;left:1.1rem;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.95rem}
+@media(min-width:62rem){ol.steps{grid-template-columns:repeat(var(--n,5),1fr)}}
+pre,code{font-family:Consolas,"Liberation Mono",Menlo,monospace}
+pre{background:var(--gray);border-left:6px solid var(--blue);margin:.5rem 0 0;padding:.9rem 1rem;overflow-x:auto;font-size:.95rem;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:0 6px 6px 0;color:var(--text)}
+.tree{white-space:pre;overflow-wrap:normal}
+.tablewrap{overflow-x:auto;margin:1rem 0}
+table.data{border-collapse:collapse;width:100%;min-width:40rem;background:#fff;border:2px solid var(--blue)}
+table.data th,table.data td{border:1px solid #9aa0e8;padding:.6rem .75rem;text-align:left;vertical-align:top}
+table.data th{background:var(--gray)}
+ol.src{padding-left:1.6rem}
+ol.src li{margin:.5rem 0;overflow-wrap:anywhere}
+ol.src a{display:inline-block;min-height:44px;line-height:1.6;padding:.35rem 0}
+nav.toc{margin:1rem 0}
+nav.toc ol{list-style:none;margin:.5rem 0 0;padding:0;display:grid;gap:.4rem;grid-template-columns:1fr}
+@media(min-width:42rem){nav.toc ol{grid-template-columns:repeat(2,1fr)}}
+nav.toc a{display:flex;align-items:center;min-height:44px;padding:.3rem .8rem;background:#fff;border:2px solid var(--blue);border-radius:8px;text-decoration:none;font-weight:600}
+nav.toc a:hover{background:var(--gray)}
+.ph{color:var(--blue);font-weight:700}
+.copyrow{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin-top:.75rem}
+.status{color:var(--text);font-weight:700;min-height:1.5rem}
+.footlink{margin-top:2rem;text-align:center}
+@media print{
+body{background:#fff;font-size:11pt}
+.topbar,.copyrow,.skip,nav.toc,.footlink .btn{display:none!important}
+.card{break-inside:avoid;border-color:#000}
+pre{border-left-color:#000;white-space:pre-wrap}
+a{color:#000}
+ol.src a::after{content:""}
+h2{break-after:avoid}
+.grid,ol.steps{display:block}
+.grid>*,ol.steps>li{margin-bottom:.6rem}
+}
+</style></head><body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="topbar"><div class="topbar-in"><a class="home" href="index.html">← Inicio</a><a class="btn" href="Prompts_taller_Dia1.docx" download>Descargar Word ↓</a></div></header>
+
+<main id="contenido"><p class="kicker">IA EN EL AULA · DÍA 1</p><h1>Prompts del taller</h1><p class="sub">Diapositiva 24. Copia el bloque gris y sustituye lo que va entre [CORCHETES] en azul.</p>
+<section class="card" style="margin-top:1.25rem" aria-labelledby="h1"><h2 id="h1" style="margin-top:0">INFANTIL · Agenda visual del día</h2>
+<p>Genera una pequeña app para proyectar en la pizarra digital. La herramienta debe permitir crear apps o artefactos (por ejemplo, Claude con artefactos o ChatGPT con Canvas). Antes de usarla en clase, cambia las actividades por tu horario real desde la pantalla de configuración.</p>
+<div class="prompt"><pre id="p2" tabindex="0" aria-label="Prompt"><code>Crea una agenda visual del día para proyectar en el aula de Infantil o Primaria, útil para anticipar la jornada.
+
+Cómo funciona:
+
+Configuración: hasta 8 actividades, cada una con hora de inicio, nombre y un emoji elegido de una lista. Viene rellena con: 9:00 Asamblea, 9:30 Lengua, 10:30 Matemáticas, 11:15 Recreo, 11:45 Inglés, 12:45 Plástica, 13:30 Salida.
+
+Modo clase: las actividades en fila, como tarjetas grandes con su emoji. La actividad actual, según la hora del dispositivo, se ve más grande y con un borde brillante; las ya hechas aparecen atenuadas con un ✓.
+
+Arriba: «Ahora» y «Después», y cuántos minutos faltan para el cambio.
+
+Botón «Cambio de planes» para marcar una actividad con un símbolo y un texto corto (por ejemplo «Hoy no hay recreo en el patio»).
+
+Diseño: tarjetas muy grandes, colores suaves y contrastados, letra en mayúsculas para Infantil. Todo en español, sin enlaces externos.</code></pre><div class="copyrow"><button type="button" class="btn copy" aria-label="Copiar prompt">Copiar</button><span class="status" role="status" aria-live="polite"></span></div></div>
+</section>
+<section class="card" style="margin-top:1.25rem" aria-labelledby="h2"><h2 id="h2" style="margin-top:0">PRIMARIA · Escalera de textos</h2>
+<p>Prompt del dosier, tal cual. Si prefieres uno más completo, usa D-01 del anexo.</p>
+<div class="prompt"><pre id="p6" tabindex="0" aria-label="Prompt"><code>Escribe una escalera de textos para <span class="ph">[CURSO]</span> sobre <span class="ph">[TEMA]</span>: el mismo contenido en versión base, versión con apoyos (vocabulario, estructura, ideas clave) y versión enriquecida, manteniendo el mismo objetivo de comprensión y unas preguntas comunes.</code></pre><div class="copyrow"><button type="button" class="btn copy" aria-label="Copiar prompt">Copiar</button><span class="status" role="status" aria-live="polite"></span></div></div>
+</section>
+<section class="card" style="margin-top:1.25rem" aria-labelledby="h3"><h2 id="h3" style="margin-top:0">SECUNDARIA · Traductor de rúbricas</h2>
+<p>Prompt del dosier, con una línea añadida para que la IA parta de tu rúbrica real y no se la invente.</p>
+<div class="prompt"><pre id="p10" tabindex="0" aria-label="Prompt"><code>Reescribe la rúbrica de <span class="ph">[TAREA]</span> sobre <span class="ph">[TEMA]</span> para <span class="ph">[CURSO]</span> en lenguaje del alumnado: los mismos criterios, pero en primera persona («Lo consigo si...»), con una escala visual sencilla de tres niveles y un diseño pensado para autoevaluarse y coevaluarse.
+
+Rúbrica original (criterios y descriptores, sin nombres ni datos del alumnado): <span class="ph">[pega aquí tu rúbrica]</span></code></pre><div class="copyrow"><button type="button" class="btn copy" aria-label="Copiar prompt">Copiar</button><span class="status" role="status" aria-live="polite"></span></div></div>
+</section>
+<div class="card callout" style="margin-top:1.25rem"><p><strong>Semáforo:</strong> los criterios LOMLOE y tu rúbrica van en verde. Antes de usar el resultado, pásalo por el prompt de verificación F-04 del anexo.</p></div>
+<div class="card callout" style="margin-top:1.25rem"><p><strong>Aula TEA:</strong> no tiene prompt nuevo en esta diapositiva. Usa los prompts del anexo y aplica el semáforo ámbar.</p></div>
+<p class="footlink"><a class="btn alt" href="generador_prompts.html">Abre el generador de prompts</a></p>
+</main><script>
+(function(){
+function fallback(t){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.top='0';a.style.opacity='0';document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);var ok=false;try{ok=document.execCommand('copy');}catch(e){}document.body.removeChild(a);return ok;}
+function done(btn,st,ok){st.textContent=ok?'Copiado':'No se pudo copiar: selecciona el texto y cópialo a mano';clearTimeout(st._t);st._t=setTimeout(function(){st.textContent='';},2500);}
+document.querySelectorAll('.prompt').forEach(function(box){
+var btn=box.querySelector('.copy'),st=box.querySelector('.status'),code=box.querySelector('code');
+btn.addEventListener('click',function(){
+var t=code.textContent;
+if(navigator.clipboard&&navigator.clipboard.writeText&&window.isSecureContext){navigator.clipboard.writeText(t).then(function(){done(btn,st,true);},function(){done(btn,st,fallback(t));});}
+else{done(btn,st,fallback(t));}
+});});
+})();
+</script></body></html>
