@@ -102,7 +102,6 @@ a:focus-visible,.btn:focus-visible,select:focus-visible,textarea:focus-visible,i
 
 <section class="support" aria-labelledby="t-support">
   <h2 id="t-support">Materiales de apoyo del Día 1</h2>
-  <p><button id="unlock" type="button" class="btn alt" style="min-height:44px;font-size:15px;">Acceso docente</button></p>
   <ul>
     <li><a class="item" href="prompts_taller.html">
       <span class="txt"><strong>Prompts del taller</strong><span class="d">Los prompts del taller, listos para copiar y adaptar.</span></span>
@@ -196,17 +195,24 @@ a:focus-visible,.btn:focus-visible,select:focus-visible,textarea:focus-visible,i
   });
 })();
 </script>
+<p style="text-align:center;margin:2rem 0 1rem;"><button id="unlock" type="button" style="background:none;border:none;color:#8a8fb0;font-size:12px;cursor:pointer;text-decoration:underline;">Bloquear / desbloquear</button></p>
 <script>
 (function(){
   var CODE='3p01eD$';
   var gated=document.querySelectorAll('li.gated');
-  function show(){ gated.forEach(function(li){ li.hidden=false; }); }
-  try { if (sessionStorage.getItem('gate-ok')==='1') show(); } catch(e) {}
   var b=document.getElementById('unlock');
+  function setState(open){
+    gated.forEach(function(li){ li.hidden=!open; });
+    try { if (open) sessionStorage.setItem('gate-ok','1'); else sessionStorage.removeItem('gate-ok'); } catch(e) {}
+  }
+  var open=false;
+  try { open = sessionStorage.getItem('gate-ok')==='1'; } catch(e) {}
+  setState(open);
   if (b) b.addEventListener('click', function(){
+    if (open) { setState(false); open=false; return; }
     var v=prompt('Código de acceso');
     if (v===null) return;
-    if (v===CODE) { try { sessionStorage.setItem('gate-ok','1'); } catch(e) {} show(); }
+    if (v===CODE) { setState(true); open=true; }
     else { alert('Código incorrecto'); }
   });
 })();
