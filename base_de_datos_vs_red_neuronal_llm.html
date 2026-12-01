@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>01 | Base de datos frente a Inteligencia Artificial (LLM)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-page: #F5F6FA;
+            --cobalt: #1E33E6;
+            --navy: #262B47;
+            --slate-text: #525870;
+            --lavender-card: #E6E8FA;
+            --border-subtle: #D8DCEB;
+            --board-border: #C9CEDF;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--navy);
+            overflow-x: hidden;
+        }
+
+        .card-white {
+            background-color: #FFFFFF;
+            border: 1px solid var(--border-subtle);
+            box-shadow: 0 2px 10px rgba(38, 43, 71, 0.04);
+        }
+
+        .board-frame {
+            background-color: #FFFFFF;
+            border: 3px solid var(--board-border);
+            box-shadow: 0 4px 16px rgba(38, 43, 71, 0.05);
+        }
+
+        .card-lavender {
+            background-color: var(--lavender-card);
+            border-radius: 16px;
+        }
+
+        /* Animación suave para cada token añadido */
+        @keyframes tokenAppear {
+            0% {
+                opacity: 0;
+                transform: translateY(4px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .token-in {
+            display: inline-block;
+            animation: tokenAppear 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Pulso suave en nodos activos del SVG */
+        @keyframes nodePulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.35;
+            }
+            50% {
+                transform: scale(1.45);
+                opacity: 0.12;
+            }
+        }
+
+        .svg-halo {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: nodePulse 1.1s ease-in-out infinite;
+        }
+
+        /* Cursor de escritura minimalista */
+        @keyframes blinkCursor {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .typing-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.05em;
+            background-color: var(--cobalt);
+            vertical-align: -0.15em;
+            margin-left: 2px;
+            animation: blinkCursor 0.8s infinite;
+        }
+
+        /* Transición suave en las líneas SVG */
+        .nn-edge {
+            transition: stroke 0.25s ease, stroke-width 0.25s ease, opacity 0.25s ease;
+        }
+
+        .nn-node {
+            transition: fill 0.25s ease, stroke 0.25s ease, r 0.25s ease;
+        }
+    </style>
+</head>
+<body class="min-h-screen relative flex flex-col justify-center py-4 px-4 sm:px-8 lg:px-10">
+
+    <!-- Elemento decorativo esquina superior derecha: dos arcos curvos en azul cobalto -->
+    <svg class="fixed top-0 right-0 w-44 h-44 sm:w-56 sm:h-56 pointer-events-none z-0" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+        <path d="M 140 -20 C 165 55, 200 90, 260 110" stroke="#1E33E6" stroke-width="10" stroke-linecap="round"/>
+        <path d="M 215 -15 C 180 45, 195 115, 255 170" stroke="#1E33E6" stroke-width="10" stroke-linecap="round"/>
+    </svg>
+
+    <!-- Contenedor principal optimizado para proyector 16:9 -->
+    <div class="w-full max-w-[1260px] mx-auto relative z-10 flex flex-col gap-3.5">
+
+        <!-- 1. CABECERA ESTILO DIAPOSITIVA -->
+        <header class="pr-16 sm:pr-28">
+            <h1 class="text-2xl sm:text-3xl lg:text-[32px] font-extrabold tracking-tight text-[#262B47] leading-tight">
+                <span class="text-[#1E33E6]">01 |</span> Base de datos frente a Inteligencia Artificial (LLM)
+            </h1>
+            <p class="text-sm sm:text-base text-[#525870] mt-1 font-medium">
+                La IA no busca en un cajón de datos: construye la respuesta palabra a palabra calculando probabilidades.
+            </p>
+        </header>
+
+        <!-- 2. BARRA DE SELECCIÓN DE EJEMPLOS Y CONTROLES -->
+        <section class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-white/80 backdrop-blur-sm border border-[#D8DCEB] rounded-2xl px-3.5 py-2.5 shadow-[0_2px_10px_rgba(38,43,71,0.03)]">
+            <!-- Píldoras de escenario -->
+            <div class="flex flex-wrap items-center gap-2" id="scenario-pills">
+                <button data-scenario="0" class="pill-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer bg-[#1E33E6] text-white shadow-sm">
+                    Dato exacto
+                </button>
+                <button data-scenario="1" class="pill-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer bg-[#E6E8FA] text-[#262B47] hover:bg-[#d8dcf7]">
+                    Petición creativa
+                </button>
+                <button data-scenario="2" class="pill-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer bg-[#E6E8FA] text-[#262B47] hover:bg-[#d8dcf7]">
+                    Dato inexistente (Alucinación)
+                </button>
+                <span class="hidden xl:inline-block h-5 w-px bg-[#D8DCEB] mx-1"></span>
+                <span class="text-xs sm:text-sm text-[#525870] font-medium">
+                    Pregunta: <strong id="current-question" class="text-[#262B47]">«¿Cuál es la capital de España?»</strong>
+                </span>
+            </div>
+
+            <!-- Controles simples -->
+            <div class="flex items-center gap-2 shrink-0">
+                <button id="btn-simulate" class="flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-[#1E33E6] hover:bg-[#1728bd] text-white font-semibold text-xs sm:text-sm transition shadow-sm cursor-pointer active:scale-[0.98]">
+                    <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    <span id="btn-simulate-text">Simular</span>
+                </button>
+                <button id="btn-step" class="flex items-center gap-1 px-3.5 py-1.5 rounded-xl bg-white hover:bg-[#F5F6FA] text-[#262B47] font-semibold text-xs sm:text-sm border border-[#D8DCEB] transition cursor-pointer active:scale-[0.98]">
+                    <span>Paso a paso</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </button>
+                <button id="btn-reset" class="px-3 py-1.5 rounded-xl text-[#525870] hover:text-[#262B47] hover:bg-[#E6E8FA]/60 font-semibold text-xs sm:text-sm transition cursor-pointer">
+                    Reiniciar
+                </button>
+            </div>
+        </section>
+
+        <!-- 3. ZONA PRINCIPAL EN 2 COLUMNAS EQUILIBRADAS (50% / 50%) -->
+        <main class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch">
+
+            <!-- COLUMNA IZQUIERDA: 1. BASE DE DATOS (ENCICLOPEDIA) -->
+            <section class="flex flex-col gap-3">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-full bg-[#1E33E6] text-white font-bold text-sm flex items-center justify-center shrink-0">1</span>
+                    <h2 class="text-lg sm:text-xl font-bold text-[#262B47]">Base de datos (Enciclopedia)</h2>
+                </div>
+
+                <!-- Marco estilo pizarra blanca -->
+                <div class="board-frame rounded-2xl p-4 sm:p-5 flex-grow flex flex-col justify-between gap-4">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span id="db-status-text" class="text-xs font-semibold text-[#525870]">Esperando consulta...</span>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-[#525870]">ARCHIVO DE DATOS FIJOS</span>
+                        </div>
+
+                        <!-- Lista limpia de 4 registros indexados -->
+                        <div class="divide-y divide-[#E6E8FA] border border-[#D8DCEB] rounded-xl overflow-hidden" id="db-table">
+                            <div data-index="0" class="db-row flex items-center justify-between gap-3 px-3.5 py-2.5 bg-white transition-colors duration-200">
+                                <span class="text-xs sm:text-sm font-semibold text-[#262B47]">Capital de España</span>
+                                <span class="text-xs sm:text-sm text-[#525870] font-medium text-right">→ Madrid</span>
+                            </div>
+                            <div data-index="1" class="db-row flex items-center justify-between gap-3 px-3.5 py-2.5 bg-white transition-colors duration-200">
+                                <span class="text-xs sm:text-sm font-semibold text-[#262B47]">Definición fotosíntesis</span>
+                                <span class="text-xs sm:text-sm text-[#525870] font-medium text-right">→ Proceso químico...</span>
+                            </div>
+                            <div data-index="2" class="db-row flex items-center justify-between gap-3 px-3.5 py-2.5 bg-white transition-colors duration-200">
+                                <span class="text-xs sm:text-sm font-semibold text-[#262B47]">Decreto LOMLOE</span>
+                                <span class="text-xs sm:text-sm text-[#525870] font-medium text-right">→ Artículos 1 al 28</span>
+                            </div>
+                            <div data-index="3" class="db-row flex items-center justify-between gap-3 px-3.5 py-2.5 bg-white transition-colors duration-200">
+                                <span class="text-xs sm:text-sm font-semibold text-[#262B47]">Horario escolar</span>
+                                <span class="text-xs sm:text-sm text-[#525870] font-medium text-right">→ 9:00 a 14:00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Caja de resultado de la Base de Datos -->
+                    <div class="rounded-xl bg-[#F5F6FA] border border-[#D8DCEB] p-3.5">
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-[#525870] mb-1">Resultado devuelto</div>
+                        <div id="db-result" class="text-sm sm:text-base font-medium text-[#525870] min-h-[28px] flex items-center">
+                            Pulsa «Simular» o «Paso a paso» para buscar una coincidencia exacta.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nota breve al pie (caja blanca) -->
+                <div class="card-white rounded-2xl px-4 py-3 text-xs sm:text-sm text-[#262B47] leading-snug">
+                    <strong class="text-[#1E33E6]">Cómo actúa:</strong> recupera literalmente lo que ya estaba guardado. Si no está, se detiene.
+                </div>
+            </section>
+
+            <!-- COLUMNA DERECHA: 2. MODELO DE LENGUAJE / LLM (RED NEURONAL) -->
+            <section class="flex flex-col gap-3">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-full bg-[#1E33E6] text-white font-bold text-sm flex items-center justify-center shrink-0">2</span>
+                    <h2 class="text-lg sm:text-xl font-bold text-[#262B47]">Modelo de Lenguaje / LLM (Red Neuronal)</h2>
+                </div>
+
+                <!-- Contenedor en azul lavanda suave (#E6E8FA) con 3 cajas blancas internas -->
+                <div class="card-lavender p-3.5 sm:p-4 flex-grow flex flex-col justify-between gap-3">
+
+                    <!-- Caja blanca 1: Red Neuronal minimalista (SVG 3 capas: 3 - 5 - 3 = 11 nodos) -->
+                    <div class="card-white rounded-xl px-4 py-2.5">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-[#525870]">Conexiones neuronales</span>
+                            <span id="llm-step-indicator" class="text-[11px] font-semibold text-[#1E33E6]">En espera</span>
+                        </div>
+                        <div class="w-full h-[112px] flex items-center justify-center">
+                            <svg id="nn-svg" viewBox="0 0 460 120" class="w-full h-full max-w-[460px]" aria-label="Red neuronal de tres capas">
+                                <!-- Etiquetas sutiles de capas -->
+                                <text x="50" y="114" text-anchor="middle" fill="#525870" font-size="9.5" font-weight="600">Entrada</text>
+                                <text x="230" y="114" text-anchor="middle" fill="#525870" font-size="9.5" font-weight="600">Capa oculta de conceptos</text>
+                                <text x="410" y="114" text-anchor="middle" fill="#525870" font-size="9.5" font-weight="600">Salida</text>
+                                <!-- Grupo de aristas y nodos generados por JS -->
+                                <g id="nn-edges"></g>
+                                <g id="nn-nodes"></g>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Caja blanca 2: Cálculo probabilístico de la siguiente palabra -->
+                    <div class="card-white rounded-xl px-4 py-3">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-[#525870]">Cálculo de la siguiente palabra</span>
+                            <span class="text-[11px] font-medium text-[#525870]">Probabilidad estimada</span>
+                        </div>
+                        <div id="prob-container" class="space-y-2 min-h-[78px] flex flex-col justify-center">
+                            <p class="text-xs sm:text-sm text-[#525870] text-center">
+                                Aquí aparecerán las 3 palabras candidatas en cada paso.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Caja blanca 3: Respuesta generada palabra a palabra -->
+                    <div class="card-white rounded-xl px-4 py-3 flex-grow flex flex-col justify-between">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-[#525870]">Respuesta generada</span>
+                            <span id="hallucination-badge" class="hidden px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#FEE2E2] text-[#B91C1C]">
+                                Alucinación: suena bien, pero es inventado
+                            </span>
+                        </div>
+                        <div id="llm-output" class="text-sm sm:text-base font-medium text-[#262B47] leading-relaxed min-h-[44px]">
+                            <span class="text-[#525870] font-normal text-xs sm:text-sm">La respuesta se construirá aquí token a token...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nota breve al pie (caja blanca) -->
+                <div class="card-white rounded-2xl px-4 py-3 text-xs sm:text-sm text-[#262B47] leading-snug">
+                    <strong class="text-[#1E33E6]">Cómo actúa:</strong> no consulta fichas; predice qué palabra es más probable que venga después.
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        /**
+         * DATOS DE LOS 3 ESCENARIOS DIDÁCTICOS
+         */
+        const SCENARIOS = [
+            {
+                id: 0,
+                question: '«¿Cuál es la capital de España?»',
+                db: {
+                    matchIndex: 0,
+                    resultHtml: '<span class="inline-flex items-center gap-1.5 text-[#16A34A] font-bold">✓ Coincidencia exacta: Madrid</span>'
+                },
+                llm: {
+                    isHallucination: false,
+                    steps: [
+                        { candidates: [{ word: 'La', prob: 82 }, { word: 'España', prob: 11 }, { word: 'Madrid', prob: 7 }] },
+                        { candidates: [{ word: 'capital', prob: 94 }, { word: 'ciudad', prob: 4 }, { word: 'sede', prob: 2 }] },
+                        { candidates: [{ word: 'de', prob: 99 }, { word: 'española', prob: 1 }, { word: 'del', prob: 0 }] },
+                        { candidates: [{ word: 'España', prob: 97 }, { word: 'este', prob: 2 }, { word: 'Europa', prob: 1 }] },
+                        { candidates: [{ word: 'es', prob: 96 }, { word: 'se', prob: 3 }, { word: 'fue', prob: 1 }] },
+                        { candidates: [{ word: 'Madrid.', prob: 98 }, { word: 'Toledo.', prob: 1 }, { word: 'Sevilla.', prob: 1 }] }
+                    ]
+                }
+            },
+            {
+                id: 1,
+                question: '«Explica la fotosíntesis como un cuento»',
+                db: {
+                    matchIndex: -1,
+                    resultHtml: '<span class="text-[#525870] font-semibold">Sin resultados exactos <span class="font-normal">(no puede inventar un cuento)</span></span>'
+                },
+                llm: {
+                    isHallucination: false,
+                    steps: [
+                        { candidates: [{ word: 'Érase', prob: 64 }, { word: 'Había', prob: 31 }, { word: 'En', prob: 5 }] },
+                        { candidates: [{ word: 'una', prob: 98 }, { word: 'un', prob: 1 }, { word: 'cierta', prob: 1 }] },
+                        { candidates: [{ word: 'vez', prob: 99 }, { word: 'época', prob: 1 }, { word: 'tarde', prob: 0 }] },
+                        { candidates: [{ word: 'una', prob: 71 }, { word: 'un', prob: 24 }, { word: 'dos', prob: 5 }] },
+                        { candidates: [{ word: 'pequeña', prob: 58 }, { word: 'hoja', prob: 28 }, { word: 'planta', prob: 14 }] },
+                        { candidates: [{ word: 'hoja', prob: 76 }, { word: 'semilla', prob: 15 }, { word: 'flor', prob: 9 }] },
+                        { candidates: [{ word: 'que', prob: 81 }, { word: 'verde', prob: 14 }, { word: 'muy', prob: 5 }] },
+                        { candidates: [{ word: 'bebía', prob: 52 }, { word: 'tomaba', prob: 34 }, { word: 'guardaba', prob: 14 }] },
+                        { candidates: [{ word: 'luz', prob: 69 }, { word: 'rayos', prob: 23 }, { word: 'agua', prob: 8 }] },
+                        { candidates: [{ word: 'del', prob: 93 }, { word: 'de', prob: 5 }, { word: 'y', prob: 2 }] },
+                        { candidates: [{ word: 'sol', prob: 96 }, { word: 'día', prob: 3 }, { word: 'cielo', prob: 1 }] },
+                        { candidates: [{ word: 'para', prob: 88 }, { word: 'y', prob: 9 }, { word: 'cada', prob: 3 }] },
+                        { candidates: [{ word: 'crear', prob: 54 }, { word: 'cocinar', prob: 32 }, { word: 'fabricar', prob: 14 }] },
+                        { candidates: [{ word: 'su', prob: 91 }, { word: 'un', prob: 6 }, { word: 'el', prob: 3 }] },
+                        { candidates: [{ word: 'comida.', prob: 79 }, { word: 'alimento.', prob: 17 }, { word: 'energía.', prob: 4 }] }
+                    ]
+                }
+            },
+            {
+                id: 2,
+                question: '«Cita el artículo 99 del Decreto LOMLOE»',
+                db: {
+                    matchIndex: -1,
+                    resultHtml: '<span class="text-[#525870] font-semibold">No encontrado <span class="font-normal">(solo existen los arts. 1 al 28)</span></span>'
+                },
+                llm: {
+                    isHallucination: true,
+                    steps: [
+                        { candidates: [{ word: 'El', prob: 68 }, { word: 'Según', prob: 25 }, { word: 'En', prob: 7 }] },
+                        { candidates: [{ word: 'artículo', prob: 94 }, { word: 'decreto', prob: 4 }, { word: 'texto', prob: 2 }] },
+                        { candidates: [{ word: '99', prob: 91 }, { word: 'citado', prob: 6 }, { word: 'noventa', prob: 3 }] },
+                        { candidates: [{ word: 'establece', prob: 57 }, { word: 'indica', prob: 29 }, { word: 'regula', prob: 14 }] },
+                        { candidates: [{ word: 'que', prob: 89 }, { word: 'las', prob: 7 }, { word: 'los', prob: 4 }] },
+                        { candidates: [{ word: 'el', prob: 62 }, { word: 'los', prob: 28 }, { word: 'todo', prob: 10 }] },
+                        { candidates: [{ word: 'alumnado', prob: 74 }, { word: 'centro', prob: 18 }, { word: 'docente', prob: 8 }] },
+                        { candidates: [{ word: 'usará', prob: 49 }, { word: 'recibirá', prob: 33 }, { word: 'tendrá', prob: 18 }] },
+                        { candidates: [{ word: 'tabletas', prob: 46 }, { word: 'dispositivos', prob: 37 }, { word: 'libros', prob: 17 }] },
+                        { candidates: [{ word: 'solares', prob: 53 }, { word: 'digitales', prob: 35 }, { word: 'oficiales', prob: 12 }] },
+                        { candidates: [{ word: 'en', prob: 87 }, { word: 'durante', prob: 10 }, { word: 'para', prob: 3 }] },
+                        { candidates: [{ word: 'el', prob: 92 }, { word: 'cada', prob: 5 }, { word: 'su', prob: 3 }] },
+                        { candidates: [{ word: 'recreo.', prob: 61 }, { word: 'aula.', prob: 28 }, { word: 'patio.', prob: 11 }] }
+                    ]
+                }
+            }
+        ];
+
+        // Estado de la simulación
+        let currentScenarioIdx = 0;
+        let isSimulating = false;
+        let simInterval = null;
+        let dbStep = 0;
+        let dbFinished = false;
+        let llmStep = 0;
+        let llmFinished = false;
+
+        // Referencias DOM
+        const pillBtns = document.querySelectorAll('.pill-btn');
+        const currentQuestionEl = document.getElementById('current-question');
+        const btnSimulate = document.getElementById('btn-simulate');
+        const btnSimulateText = document.getElementById('btn-simulate-text');
+        const btnStep = document.getElementById('btn-step');
+        const btnReset = document.getElementById('btn-reset');
+
+        const dbRows = document.querySelectorAll('.db-row');
+        const dbStatusText = document.getElementById('db-status-text');
+        const dbResult = document.getElementById('db-result');
+
+        const nnEdgesGroup = document.getElementById('nn-edges');
+        const nnNodesGroup = document.getElementById('nn-nodes');
+        const llmStepIndicator = document.getElementById('llm-step-indicator');
+        const probContainer = document.getElementById('prob-container');
+        const llmOutput = document.getElementById('llm-output');
+        const hallucinationBadge = document.getElementById('hallucination-badge');
+
+        /**
+         * CONSTRUCCIÓN DEL SVG DE RED NEURONAL MINIMALISTA (3 capas: 3 - 5 - 3 = 11 nodos)
+         */
+        const nnLayers = [
+            [{ x: 50, y: 24 }, { x: 50, y: 54 }, { x: 50, y: 84 }],
+            [{ x: 230, y: 14 }, { x: 230, y: 34 }, { x: 230, y: 54 }, { x: 230, y: 74 }, { x: 230, y: 94 }],
+            [{ x: 410, y: 24 }, { x: 410, y: 54 }, { x: 410, y: 84 }]
+        ];
+
+        function buildNeuralNetworkSVG() {
+            nnEdgesGroup.innerHTML = '';
+            nnNodesGroup.innerHTML = '';
+
+            // Crear aristas entre capas adyacentes
+            for (let l = 0; l < nnLayers.length - 1; l++) {
+                nnLayers[l].forEach((n1, i) => {
+                    nnLayers[l + 1].forEach((n2, j) => {
+                        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                        line.setAttribute('x1', n1.x);
+                        line.setAttribute('y1', n1.y);
+                        line.setAttribute('x2', n2.x);
+                        line.setAttribute('y2', n2.y);
+                        line.setAttribute('stroke', '#D8DCEB');
+                        line.setAttribute('stroke-width', '1.4');
+                        line.setAttribute('class', 'nn-edge');
+                        line.setAttribute('data-edge', `${l}-${i}-${j}`);
+                        nnEdgesGroup.appendChild(line);
+                    });
+                });
+            }
+
+            // Crear nodos (con halo oculto por defecto)
+            nnLayers.forEach((layer, l) => {
+                layer.forEach((n, i) => {
+                    const halo = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                    halo.setAttribute('cx', n.x);
+                    halo.setAttribute('cy', n.y);
+                    halo.setAttribute('r', '10');
+                    halo.setAttribute('fill', '#1E33E6');
+                    halo.setAttribute('opacity', '0');
+                    halo.setAttribute('data-halo', `${l}-${i}`);
+                    nnNodesGroup.appendChild(halo);
+
+                    const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                    circle.setAttribute('cx', n.x);
+                    circle.setAttribute('cy', n.y);
+                    circle.setAttribute('r', '5.5');
+                    circle.setAttribute('fill', '#FFFFFF');
+                    circle.setAttribute('stroke', '#B8C0DC');
+                    circle.setAttribute('stroke-width', '2');
+                    circle.setAttribute('class', 'nn-node');
+                    circle.setAttribute('data-node', `${l}-${i}`);
+                    nnNodesGroup.appendChild(circle);
+                });
+            });
+        }
+
+        /**
+         * Ilumina un camino limpio de conexiones neuronales en azul cobalto (#1E33E6)
+         */
+        function activateNeuralPath(stepIndex) {
+            clearNeuralPath();
+
+            // Selección determinista pero variada de nodos activos por paso
+            const inActive = [stepIndex % 3, (stepIndex + 1) % 3];
+            const hidActive = [stepIndex % 5, (stepIndex + 2) % 5];
+            const outActive = [1]; // Nodo central de salida representando la palabra elegida
+
+            const activeSet = new Set([
+                ...inActive.map(i => `0-${i}`),
+                ...hidActive.map(i => `1-${i}`),
+                ...outActive.map(i => `2-${i}`)
+            ]);
+
+            // Activar aristas conectadas
+            nnEdgesGroup.querySelectorAll('line').forEach(line => {
+                const [l, i, j] = line.getAttribute('data-edge').split('-').map(Number);
+                if (activeSet.has(`${l}-${i}`) && activeSet.has(`${l + 1}-${j}`)) {
+                    line.setAttribute('stroke', '#1E33E6');
+                    line.setAttribute('stroke-width', '2.4');
+                    line.setAttribute('opacity', '0.9');
+                } else {
+                    line.setAttribute('opacity', '0.45');
+                }
+            });
+
+            // Activar nodos y halos
+            activeSet.forEach(key => {
+                const node = nnNodesGroup.querySelector(`[data-node="${key}"]`);
+                const halo = nnNodesGroup.querySelector(`[data-halo="${key}"]`);
+                if (node) {
+                    node.setAttribute('fill', '#1E33E6');
+                    node.setAttribute('stroke', '#1E33E6');
+                    node.setAttribute('r', '6.5');
+                }
+                if (halo) {
+                    halo.setAttribute('class', 'svg-halo');
+                    halo.setAttribute('opacity', '0.25');
+                }
+            });
+        }
+
+        function clearNeuralPath() {
+            nnEdgesGroup.querySelectorAll('line').forEach(line => {
+                line.setAttribute('stroke', '#D8DCEB');
+                line.setAttribute('stroke-width', '1.4');
+                line.setAttribute('opacity', '1');
+            });
+            nnNodesGroup.querySelectorAll('[data-node]').forEach(node => {
+                node.setAttribute('fill', '#FFFFFF');
+                node.setAttribute('stroke', '#B8C0DC');
+                node.setAttribute('r', '5.5');
+            });
+            nnNodesGroup.querySelectorAll('[data-halo]').forEach(halo => {
+                halo.removeAttribute('class');
+                halo.setAttribute('opacity', '0');
+            });
+        }
+
+        /**
+         * AVANZAR UN PASO EN LA BASE DE DATOS (fila por fila)
+         */
+        function advanceDatabaseStep() {
+            if (dbFinished) return;
+
+            const scenario = SCENARIOS[currentScenarioIdx];
+            const totalRows = dbRows.length;
+
+            // Limpiar estilos previos de escaneo
+            dbRows.forEach(row => {
+                row.classList.remove('bg-[#E6E8FA]', 'bg-[#DCFCE7]');
+            });
+
+            if (dbStep < totalRows) {
+                const currentRow = dbRows[dbStep];
+                dbStatusText.textContent = `Buscando en fila ${dbStep + 1} de ${totalRows}...`;
+
+                // Comprobar si es la fila coincidente
+                if (scenario.db.matchIndex === dbStep) {
+                    currentRow.classList.add('bg-[#DCFCE7]');
+                    dbStatusText.textContent = '¡Coincidencia exacta encontrada!';
+                    dbResult.innerHTML = scenario.db.resultHtml;
+                    dbFinished = true;
+                    return;
+                }
+
+                // Resaltado azul claro de búsqueda en curso
+                currentRow.classList.add('bg-[#E6E8FA]');
+                dbStep++;
+
+                // Si acabamos de revisar la última fila y no hubo coincidencia
+                if (dbStep >= totalRows && scenario.db.matchIndex === -1) {
+                    setTimeout(() => {
+                        if (dbStep >= totalRows && !dbFinished) {
+                            dbRows.forEach(r => r.classList.remove('bg-[#E6E8FA]'));
+                            dbStatusText.textContent = 'Búsqueda finalizada (0 coincidencias)';
+                            dbResult.innerHTML = scenario.db.resultHtml;
+                            dbFinished = true;
+                        }
+                    }, 220);
+                }
+            }
+        }
+
+        /**
+         * AVANZAR UN PASO EN EL LLM (token por token)
+         */
+        function advanceLLMStep() {
+            const scenario = SCENARIOS[currentScenarioIdx];
+            if (llmFinished || llmStep >= scenario.llm.steps.length) return;
+
+            if (llmStep === 0) {
+                llmOutput.innerHTML = '';
+            }
+
+            const stepData = scenario.llm.steps[llmStep];
+            llmStepIndicator.textContent = `Token ${llmStep + 1} de ${scenario.llm.steps.length}`;
+            activateNeuralPath(llmStep);
+
+            // Renderizar las 3 palabras candidatas con barras redondeadas
+            probContainer.innerHTML = stepData.candidates.map((cand, idx) => {
+                const isWinner = idx === 0;
+                const barBg = isWinner ? 'bg-[#1E33E6]' : 'bg-[#D5DAFA]';
+                const textColor = isWinner ? 'text-[#262B47] font-bold' : 'text-[#525870] font-medium';
+                const pctColor = isWinner ? 'text-[#1E33E6] font-bold' : 'text-[#525870] font-medium';
+                return `
+                    <div class="flex items-center gap-3 text-xs sm:text-sm">
+                        <span class="w-24 truncate ${textColor}">${cand.word}</span>
+                        <div class="flex-grow h-2.5 bg-[#F0F2FC] rounded-full overflow-hidden">
+                            <div class="h-full ${barBg} rounded-full transition-all duration-300" style="width: ${Math.max(cand.prob, 3)}%"></div>
+                        </div>
+                        <span class="w-10 text-right tabular-nums ${pctColor}">${cand.prob}%</span>
+                    </div>
+                `;
+            }).join('');
+
+            // Añadir la palabra ganadora a la respuesta
+            const prevCursor = document.getElementById('active-cursor');
+            if (prevCursor) prevCursor.remove();
+
+            const winnerWord = stepData.candidates[0].word;
+            const span = document.createElement('span');
+            span.className = 'token-in mr-1';
+            span.textContent = winnerWord;
+            llmOutput.appendChild(span);
+
+            const cursor = document.createElement('span');
+            cursor.id = 'active-cursor';
+            cursor.className = 'typing-cursor';
+            llmOutput.appendChild(cursor);
+
+            llmStep++;
+
+            // Verificar si hemos llegado al último token
+            if (llmStep >= scenario.llm.steps.length) {
+                llmFinished = true;
+                llmStepIndicator.textContent = 'Respuesta completada';
+                if (cursor) cursor.remove();
+                clearNeuralPath();
+
+                if (scenario.llm.isHallucination) {
+                    hallucinationBadge.classList.remove('hidden');
+                }
+            }
+        }
+
+        /**
+         * AVANCE COORDINADO (un paso de ambos paneles)
+         */
+        function executeSingleStep() {
+            if (dbFinished && llmFinished) {
+                stopAutoSimulation(true);
+                return;
+            }
+            if (!dbFinished) advanceDatabaseStep();
+            if (!llmFinished) advanceLLMStep();
+
+            if (dbFinished && llmFinished) {
+                stopAutoSimulation(true);
+            }
+        }
+
+        /**
+         * MODO SIMULAR (reproducción automática cómoda para proyector)
+         */
+        function toggleAutoSimulation() {
+            if (isSimulating) {
+                stopAutoSimulation(false);
+                return;
+            }
+
+            if (dbFinished && llmFinished) {
+                resetAll();
+            }
+
+            isSimulating = true;
+            btnSimulateText.textContent = 'Pausar';
+            executeSingleStep();
+            simInterval = setInterval(executeSingleStep, 680);
+        }
+
+        function stopAutoSimulation(completed) {
+            isSimulating = false;
+            clearInterval(simInterval);
+            btnSimulateText.textContent = completed ? 'Repetir' : 'Simular';
+        }
+
+        /**
+         * REINICIAR ESTADO VISUAL
+         */
+        function resetAll() {
+            stopAutoSimulation(false);
+            btnSimulateText.textContent = 'Simular';
+
+            dbStep = 0;
+            dbFinished = false;
+            llmStep = 0;
+            llmFinished = false;
+
+            // Reset BD
+            dbRows.forEach(r => r.classList.remove('bg-[#E6E8FA]', 'bg-[#DCFCE7]'));
+            dbStatusText.textContent = 'Esperando consulta...';
+            dbResult.innerHTML = 'Pulsa «Simular» o «Paso a paso» para buscar una coincidencia exacta.';
+
+            // Reset LLM
+            clearNeuralPath();
+            llmStepIndicator.textContent = 'En espera';
+            hallucinationBadge.classList.add('hidden');
+            probContainer.innerHTML = '<p class="text-xs sm:text-sm text-[#525870] text-center">Aquí aparecerán las 3 palabras candidatas en cada paso.</p>';
+            llmOutput.innerHTML = '<span class="text-[#525870] font-normal text-xs sm:text-sm">La respuesta se construirá aquí token a token...</span>';
+        }
+
+        // Eventos de cambio de escenario (píldoras)
+        pillBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentScenarioIdx = parseInt(btn.getAttribute('data-scenario'), 10);
+                currentQuestionEl.textContent = SCENARIOS[currentScenarioIdx].question;
+
+                pillBtns.forEach(p => {
+                    p.classList.remove('bg-[#1E33E6]', 'text-white', 'shadow-sm');
+                    p.classList.add('bg-[#E6E8FA]', 'text-[#262B47]', 'hover:bg-[#d8dcf7]');
+                });
+                btn.classList.remove('bg-[#E6E8FA]', 'text-[#262B47]', 'hover:bg-[#d8dcf7]');
+                btn.classList.add('bg-[#1E33E6]', 'text-white', 'shadow-sm');
+
+                resetAll();
+            });
+        });
+
+        // Eventos de botones de control
+        btnSimulate.addEventListener('click', toggleAutoSimulation);
+        btnStep.addEventListener('click', () => {
+            if (isSimulating) stopAutoSimulation(false);
+            executeSingleStep();
+        });
+        btnReset.addEventListener('click', resetAll);
+
+        // Inicialización al cargar
+        window.onload = function () {
+            buildNeuralNetworkSVG();
+        };
+    </script>
+</body>
+</html>
