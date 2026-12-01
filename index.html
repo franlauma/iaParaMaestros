@@ -55,6 +55,9 @@ a:focus-visible,.btn:focus-visible,select:focus-visible,textarea:focus-visible,i
 .qrbox svg{width:min(86vw,70vh);max-width:none;height:auto;margin:0 auto 18px;display:block}
 .qrbox strong{font-size:clamp(24px,5vw,40px);color:var(--navy)}
 .qrbox .url{font-size:clamp(16px,3vw,24px);color:var(--navy);font-weight:700}
+.qrbox .qrlink{display:block;padding:0;font-size:inherit}
+.qrshare{margin-top:14px}
+.qrsub{margin:6px 0 0;font-size:13px;color:var(--gray)}
 
 .feedback{margin-top:44px;max-width:680px}
 .feedback h2{color:var(--navy);font-size:clamp(22px,4vw,28px);margin:0 0 6px;line-height:1.15}
@@ -135,6 +138,17 @@ a:focus-visible,.btn:focus-visible,select:focus-visible,textarea:focus-visible,i
     <p class="url">franlauma.github.io/iaParaMaestros</p>
     <a href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA6gAAAOoAQMAAADmj0trAAAABlBMVEUuMGD///8CeLQeAAADT0lEQVR42u3du07EMBBA0RH//89Q0EQ7jwQKdoxOCgRZk1O4uYq8dny+4woqlUqlUqlUKpVKpVKpVCqVSqVSqVQqlUqlUqnUBWpU1/f964BuZDk4D/i+PuIdF5VKpVKpVCqV2jfq9feXOzl3rzfLMcPT9DCVSqVSqVQqdW0PX+8P9ZtH/uhp5pVKpVKpVCqVelAPz3HbFbIeplKpVCqVSqX+gx4u2zi/NH55oB6mUqlUKpVKpZ7Yw3nF78P/irSawvphKpVKpVKpVOpZPVx++uufg2VeqVQqlUqlUqnbevh+a7YUybd7UHSXeaVSqVQqlUqlLuzhYcA1d8sYLlcaR7Mew7xSqVQqlUqlUhf2cLlz2tzAuaK7ftbDVCqVSqVSqdTNPVwW7HVYVFtJRLVTcfmNPOslqFQqlUqlUqlH9HC5crh7S/zkxXJ4P0ylUqlUKpVKPaSH86dRve/tIrl8bI5t80qlUqlUKpVKXdjDw+kbMe5U3J3H0b18Nq9UKpVKpVKp1IU9HP1y4qhe85Zj5nPr9DCVSqVSqVQqdWcPlyuEn+du18BZ0cNUKpVKpVKp1M093KVsjt5h4zX7D1OpVCqVSqVSz+rh3MZzKpdvj8P+w1QqlUqlUqnUM3v49hy6qL5qF9WCitsTnM0rlUqlUqlUKnVnD3dLIIb7eUyMx3noYSqVSqVSqVTqzh5+MnKo3GiOt8u9bV6pVCqVSqVSqdt6OHfvfOZy9IfWDc/Rw1QqlUqlUqnUtT08nKARz5ZGdId3hP2HqVQqlUqlUqmH9HBUxzFfx0e1cUT5ZzQLJ8wrlUqlUqlUKnVnD0e1lcT8srd7h9z1th6mUqlUKpVKpS7s4e66Dsv/kh81N7YeplKpVCqVSqXu7OHu06GZuzzuFl3oYSqVSqVSqVTq5h6eV0fchvRwxLMeplKpVCqVSqUe0cMvcTvvHTGPzx/pYSqVSqVSqVTqiT08f2Oue1S3EbEeplKpVCqVSqWe2MPRHNZcfufuZYDz6ahUKpVKpVKpR/Twk/3Tuvotn1DeN69UKpVKpVKp1IU9fPtpuXFEN2yIbfNKpVKpVCqVSt3Ww395UalUKpVKpVKpVCqVSqVSqVQqlUqlUqlUKpVKpb5P/QIDlwv5aI4pEgAAAABJRU5ErkJggg==" download="qr-iaParaMaestros.png">Descargar QR (PNG)</a>
   </div>
+  <div class="qrshare">
+    <button class="btn" type="button" id="qr2-toggle" aria-expanded="false" aria-controls="qr2-panel">Comparte tu material</button>
+    <p class="qrsub">Sube aquí tus rúbricas o fichas. Sin datos de alumnos.</p>
+  </div>
+  <div class="qrbox" id="qr2-panel" role="dialog" aria-modal="true" aria-label="Código QR para compartir material" hidden>
+    <button class="btn qrclose" type="button" id="qr2-close">Cerrar</button>
+    <a class="qrlink" href="https://drive.google.com/drive/folders/1LhprktBarTNEH89bdAWIj1BsxSI_vE4_?usp=sharing" target="_blank" rel="noopener" aria-label="Abrir la carpeta para compartir material"><svg viewBox="0 0 41 41" shape-rendering="crispEdges" role="img" aria-label="Código QR para compartir material"><path fill="#fff" d="M0 0h41v41h-41z"/><path class="qrline" stroke="#2e3060" d="M2 2.5h7m1 0h1m3 0h2m1 0h3m1 0h1m2 0h1m2 0h4m1 0h7m-37 1h1m5 0h1m1 0h1m1 0h4m1 0h4m1 0h6m2 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m4 0h2m2 0h1m3 0h1m5 0h2m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h2m4 0h2m4 0h6m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m6 0h1m5 0h1m1 0h1m4 0h3m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m2 0h1m1 0h2m1 0h2m2 0h4m2 0h1m1 0h1m3 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h2m1 0h4m1 0h4m2 0h3m2 0h2m-29 1h1m1 0h2m1 0h3m1 0h3m4 0h3m1 0h2m1 0h1m1 0h2m1 0h1m1 0h1m2 0h1m1 0h2m-37 1h2m2 0h1m2 0h2m1 0h1m1 0h1m1 0h2m3 0h4m2 0h1m1 0h2m1 0h2m1 0h3m-36 1h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m4 0h3m3 0h4m7 0h2m-35 1h4m1 0h1m4 0h1m2 0h1m1 0h1m6 0h2m1 0h2m5 0h3m-35 1h2m3 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m4 0h1m1 0h4m1 0h2m1 0h1m1 0h3m-37 1h4m4 0h1m1 0h1m1 0h6m1 0h1m2 0h1m1 0h5m1 0h4m1 0h2m-35 1h2m1 0h5m1 0h1m2 0h1m1 0h2m1 0h1m1 0h1m2 0h2m2 0h2m2 0h1m1 0h2m-35 1h1m2 0h1m5 0h3m1 0h3m2 0h3m1 0h1m2 0h1m1 0h5m-32 1h1m4 0h1m2 0h1m3 0h1m1 0h1m2 0h1m3 0h1m1 0h2m1 0h1m4 0h4m-36 1h1m1 0h3m2 0h2m1 0h4m1 0h1m4 0h1m1 0h1m1 0h2m1 0h1m5 0h4m-37 1h1m1 0h2m2 0h4m1 0h1m1 0h1m1 0h1m4 0h1m3 0h4m2 0h1m2 0h1m1 0h2m-36 1h1m1 0h3m2 0h1m2 0h8m4 0h1m3 0h1m1 0h5m1 0h1m-36 1h2m1 0h6m4 0h1m1 0h5m1 0h1m1 0h1m2 0h1m1 0h2m1 0h2m1 0h1m1 0h1m-28 1h1m1 0h2m1 0h4m1 0h3m1 0h1m1 0h1m7 0h1m1 0h1m-35 1h1m4 0h5m1 0h2m2 0h2m4 0h5m1 0h4m-32 1h2m1 0h2m4 0h1m1 0h1m1 0h2m1 0h1m3 0h1m2 0h1m1 0h1m6 0h3m-35 1h1m1 0h1m1 0h6m1 0h2m1 0h2m1 0h1m1 0h2m4 0h1m1 0h1m2 0h2m2 0h1m1 0h1m-32 1h1m2 0h2m1 0h7m1 0h1m1 0h2m1 0h2m1 0h2m1 0h3m2 0h2m-36 1h1m1 0h4m1 0h2m2 0h1m1 0h1m2 0h1m1 0h2m1 0h1m1 0h3m3 0h3m2 0h1m-36 1h1m1 0h3m5 0h1m2 0h1m1 0h1m2 0h7m2 0h1m1 0h2m5 0h1m-35 1h1m1 0h1m1 0h1m2 0h1m3 0h4m1 0h6m1 0h1m1 0h6m1 0h1m-27 1h3m3 0h3m1 0h1m4 0h3m2 0h1m3 0h1m1 0h3m-37 1h7m1 0h1m3 0h5m1 0h1m1 0h3m1 0h1m3 0h1m1 0h1m1 0h1m1 0h3m-37 1h1m5 0h1m1 0h4m1 0h1m1 0h4m5 0h1m2 0h2m3 0h1m2 0h1m-36 1h1m1 0h3m1 0h1m3 0h1m2 0h8m2 0h4m1 0h6m2 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m2 0h1m1 0h3m3 0h4m1 0h2m1 0h2m-37 1h1m1 0h3m1 0h1m1 0h4m1 0h1m7 0h3m3 0h1m2 0h1m1 0h2m-34 1h1m5 0h1m3 0h3m1 0h3m1 0h1m1 0h1m1 0h2m1 0h3m2 0h5m-35 1h7m1 0h1m3 0h4m1 0h3m2 0h1m1 0h2m1 0h1m2 0h1m1 0h1m1 0h3"/></svg></a>
+    <strong>Comparte tu material</strong>
+    <p class="url">Sube aquí tus rúbricas o fichas. Sin datos de alumnos.</p>
+    <a href="https://drive.google.com/drive/folders/1LhprktBarTNEH89bdAWIj1BsxSI_vE4_?usp=sharing" target="_blank" rel="noopener">Abrir la carpeta</a>
+  </div>
 </section>
 
 <section class="feedback" aria-labelledby="fb-title">
@@ -161,13 +175,17 @@ a:focus-visible,.btn:focus-visible,select:focus-visible,textarea:focus-visible,i
 </main>
 <script>
 (function(){
-  var btn=document.getElementById('qr-toggle'),panel=document.getElementById('qr-panel'),close=document.getElementById('qr-close');
-  if(!btn||!panel)return;
-  function open(){panel.removeAttribute('hidden');btn.setAttribute('aria-expanded','true');if(close)close.focus();}
-  function shut(){panel.setAttribute('hidden','');btn.setAttribute('aria-expanded','false');btn.focus();}
-  btn.addEventListener('click',open);
-  if(close)close.addEventListener('click',shut);
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hasAttribute('hidden'))shut();});
+  function wire(tid,pid,cid){
+    var btn=document.getElementById(tid),panel=document.getElementById(pid),close=document.getElementById(cid);
+    if(!btn||!panel)return;
+    function open(){panel.removeAttribute('hidden');btn.setAttribute('aria-expanded','true');if(close)close.focus();}
+    function shut(){panel.setAttribute('hidden','');btn.setAttribute('aria-expanded','false');btn.focus();}
+    btn.addEventListener('click',open);
+    if(close)close.addEventListener('click',shut);
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hasAttribute('hidden'))shut();});
+  }
+  wire('qr-toggle','qr-panel','qr-close');
+  wire('qr2-toggle','qr2-panel','qr2-close');
 })();
 </script>
 <script>
