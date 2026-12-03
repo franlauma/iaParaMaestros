@@ -83,16 +83,6 @@ a:focus-visible,.btn:focus-visible,select:focus-visible,textarea:focus-visible,i
 .sitefoot{position:relative;z-index:1;text-align:center;color:var(--gray);font-size:15px;padding:0 16px 24px}
 @media print{.curve{display:none}}
 
-.gate{text-align:center;margin:2rem 0 1rem;position:relative;z-index:1}
-.gate .gate-link{background:none;border:none;color:#8a8fb0;font-size:12px;cursor:pointer;text-decoration:underline}
-.gate-form{display:inline-flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap;justify-content:center}
-.gate-form[hidden]{display:none}
-.gate-form input{font:inherit;font-size:16px;width:140px;min-height:44px;padding:6px 10px;border:2px solid var(--blue);border-radius:8px;background:#fff;color:var(--navy)}
-.gate-form .go{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:6px 16px;background:var(--blue);color:#fff;border:2px solid var(--blue);border-radius:8px;cursor:pointer}
-.gate-form .go:hover{background:#1824b8}
-.gate-form .x{font:inherit;font-size:20px;line-height:1;min-height:44px;min-width:44px;background:none;border:0;color:var(--gray);cursor:pointer}
-.gate-link:focus-visible,.gate-form .go:focus-visible,.gate-form .x:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
-.gate-msg{flex-basis:100%;font-size:13px;color:var(--gray);min-height:1em}
 </style>
 </head>
 <body>
@@ -116,10 +106,10 @@ a:focus-visible,.btn:focus-visible,select:focus-visible,textarea:focus-visible,i
     <li><a class="item" href="prompts_taller.html?v=20261201i">
       <span class="txt"><strong>Prompts del taller</strong><span class="d">Los prompts del taller, listos para copiar y adaptar.</span></span>
       <span class="act">Ver prompts <span aria-hidden="true">→</span></span></a></li>
-    <li class="gated" hidden><a class="item" href="guia_agentes_y_skills.html?v=20261201i">
+    <li class="gated"><a class="item" href="guia_agentes_y_skills.html?v=20261201i">
       <span class="txt"><strong>Guía de agentes y skills</strong><span class="d">Cómo crear tu propio asistente con el currículo cargado.</span></span>
       <span class="act">Leer la guía <span aria-hidden="true">→</span></span></a></li>
-    <li class="gated" hidden><a class="item" href="IA%20en%20el%20aula%20%C2%B7%20Anexo%20y%20cuaderno%20de%20trabajo.html?v=20261201i">
+    <li class="gated"><a class="item" href="IA%20en%20el%20aula%20%C2%B7%20Anexo%20y%20cuaderno%20de%20trabajo.html?v=20261201i">
       <span class="txt"><strong>Anexo y cuaderno de trabajo</strong><span class="d">Ejercicios y fichas para practicar después de la sesión.</span></span>
       <span class="act">Abrir cuaderno <span aria-hidden="true">→</span></span></a></li>
     <li><a class="item" href="generador_prompts.html?v=20261201i">
@@ -221,53 +211,6 @@ a:focus-visible,.btn:focus-visible,select:focus-visible,textarea:focus-visible,i
     }).catch(function(){say('No se pudo enviar. Inténtalo de nuevo en un rato.','err');})
     .then(function(){btn.disabled=false;});
   });
-})();
-</script>
-<div class="gate">
-  <button id="unlock" class="gate-link" type="button" aria-expanded="false" aria-controls="gate-form">Bloquear / desbloquear</button>
-  <form id="gate-form" class="gate-form" hidden autocomplete="off">
-    <input type="password" id="gate-input" autocomplete="off" aria-label="Código">
-    <button class="go" type="submit">Entrar</button>
-    <button class="x" type="button" id="gate-close" aria-label="Cerrar">&times;</button>
-    <span class="gate-msg" id="gate-msg" role="status" aria-live="polite"></span>
-  </form>
-</div>
-<script>
-(function(){
-  var CODE='3p01eD$';
-  var gated=document.querySelectorAll('li.gated');
-  var b=document.getElementById('unlock');
-  var f=document.getElementById('gate-form');
-  var inp=document.getElementById('gate-input');
-  var msg=document.getElementById('gate-msg');
-  var cl=document.getElementById('gate-close');
-  function setState(open){
-    gated.forEach(function(li){ li.hidden=!open; });
-    try { if (open) sessionStorage.setItem('gate-ok','1'); else sessionStorage.removeItem('gate-ok'); } catch(e) {}
-  }
-  function closeForm(focus){
-    f.hidden=true; inp.value=''; msg.textContent='';
-    b.setAttribute('aria-expanded','false');
-    if (focus) b.focus();
-  }
-  var open=false;
-  try { open = sessionStorage.getItem('gate-ok')==='1'; } catch(e) {}
-  setState(open);
-  if (b) b.addEventListener('click', function(){
-    if (open) { setState(false); open=false; closeForm(false); return; }
-    if (!f.hidden) { closeForm(false); return; }
-    f.hidden=false; b.setAttribute('aria-expanded','true'); inp.focus();
-  });
-  if (f) {
-    f.addEventListener('submit', function(e){
-      e.preventDefault();
-      if (inp.value===CODE) { setState(true); open=true; closeForm(true); }
-      else { msg.textContent='Código incorrecto'; inp.value=''; inp.focus(); }
-    });
-    f.addEventListener('keydown', function(e){ if (e.key==='Escape') closeForm(true); });
-    inp.addEventListener('input', function(){ msg.textContent=''; });
-    if (cl) cl.addEventListener('click', function(){ closeForm(true); });
-  }
 })();
 </script>
 </body>
