@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Materiales de apoyo · Día 1</title>
+<style>
+:root{--blue:#1F2FE0;--navy:#2A2D5A;--gray:#4A4D6A;--lav:#E4E5F5;--soft:#F2F3F6;--line:#B9BCD8;--ok:#0a7a3d;--warn:#8a5a00;--bad:#b3261e}
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;background:var(--lav);color:var(--navy);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,Helvetica,sans-serif;line-height:1.5}
+a:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.layout{max-width:1100px;margin:0 auto;padding:24px 16px 80px}
+.hero{margin-bottom:22px}
+.hero h1{margin:0 0 6px;font-size:clamp(28px,6vw,40px);line-height:1.12}
+.hero .lead{margin:0;font-size:17px;color:var(--gray)}
+.back{display:inline-block;margin-bottom:14px;color:var(--blue);font-weight:700;text-decoration:none}
+.side{background:#fff;border:2px solid var(--blue);border-radius:12px;padding:14px 16px;margin-bottom:22px}
+.side h2{margin:0 0 8px;font-size:15px;color:var(--navy);text-transform:uppercase;letter-spacing:.04em}
+.side ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.side a{display:block;padding:8px 10px;border-radius:8px;color:var(--blue);font-weight:700;text-decoration:none}
+.side a:hover{background:var(--lav)}
+.side .sub{display:block;font-weight:400;color:var(--gray);font-size:14px}
+.section{background:#fff;border:2px solid var(--blue);border-radius:14px;padding:22px 20px;box-shadow:0 6px 0 var(--blue);margin-bottom:34px}
+.section h2{margin:0 0 6px;font-size:clamp(24px,5vw,34px);line-height:1.15;color:var(--blue)}
+.section h3{margin:26px 0 8px;font-size:20px;color:var(--navy)}
+.section p,.section li{color:var(--gray);font-size:16px}
+.section p{margin:0 0 12px}
+.section ol,.section ul{padding-left:22px;margin:0 0 12px}
+.note{background:var(--soft);border-left:4px solid var(--blue);border-radius:8px;padding:12px 14px;margin:14px 0;color:var(--navy);font-size:15px}
+.note b{color:var(--blue)}
+.verify{font-size:13px;color:var(--gray);margin:4px 0 0}
+.table-wrap{overflow-x:auto;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
+th,td{text-align:left;vertical-align:top;padding:10px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--blue);font-size:14px;background:var(--soft)}
+td{color:var(--navy)}
+.badge{display:inline-block;font-weight:700;font-size:13px;border-radius:999px;padding:3px 10px;white-space:nowrap;color:#fff}
+.b-red{background:var(--bad)}
+.b-orange{background:#c25e00}
+.b-yellow{background:#b68100}
+.b-green{background:var(--ok)}
+.b-info{background:var(--blue)}
+.b-priv{background:var(--navy)}
+.b-user{background:#5a3fb0}
+.b-human{background:#0b6b78}
+.platform{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.platform h3{margin:0 0 6px;font-size:18px}
+footer{text-align:center;color:var(--gray);font-size:14px;margin-top:24px}
+@media (min-width:900px){
+  .layout{display:grid;grid-template-columns:240px 1fr;gap:28px;align-items:start}
+  .side{position:sticky;top:20px;margin-bottom:0}
+  .hero{grid-column:1 / -1}
+  .back{grid-column:1 / -1}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<a class="back" href="index.html">← Volver al índice</a>
+
+<header class="hero">
+  <h1>Materiales de apoyo · Día 1</h1>
+  <p class="lead">Recursos complementarios de la sesión. Revisa primero la sección de privacidad antes de crear cuentas o subir material.</p>
+</header>
+
+<nav class="side" aria-label="Secciones de materiales">
+  <h2>Extras</h2>
+  <ul>
+    <li><a href="#privacidad">Cuentas y privacidad<span class="sub">Cuenta del centro vs. personal y ajustes</span></a></li>
+    <li><a href="#cotejo">Lista de cotejo<span class="sub">Clasificar una herramienta en 1 minuto</span></a></li>
+  </ul>
+</nav>
+
+<main>
+
+<section class="section" id="privacidad" aria-labelledby="t-priv">
+  <h2 id="t-priv">Cuentas y privacidad</h2>
+  <p>Antes de introducir material en una herramienta, comprueba qué tipo de cuenta usas. La diferencia depende del contrato, no del dominio del correo.</p>
+
+  <h3>Cuenta del centro vs. cuenta personal</h3>
+  <div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>Aspecto</th><th>Cuenta institucional del centro</th><th>Cuenta personal (incluida la de pago con correo del centro)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Contrato</td><td>Lo firma el centro o la administración con el proveedor.</td><td>Condiciones estándar para consumidores. Pagar la suscripción tú no cambia esto.</td></tr>
+      <tr><td>Entrenamiento con tus datos</td><td>Depende del contrato. Comprueba con el equipo TIC cuál aplica.</td><td>Depende de la plataforma y de los ajustes. Hay que revisarlos y desactivar lo que corresponda.</td></tr>
+      <tr><td>Soporte y control</td><td>El centro puede gestionar la cuenta y pedir soporte.</td><td>El centro no tiene visibilidad ni control.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note"><b>Regla general:</b> trata cualquier cuenta personal como entorno abierto. Usa la cuenta del centro siempre que exista.</div>
+
+  <h3>Qué no introducir nunca</h3>
+  <ul>
+    <li>Nombres, calificaciones, diagnósticos o cualquier dato identificativo del alumnado.</li>
+    <li>Programaciones internas, exámenes confidenciales o documentos del centro si la política digital no lo permite.</li>
+  </ul>
+
+  <h3>Ajustes de privacidad por plataforma</h3>
+  <p class="verify">Las rutas de menú cambian con frecuencia. Claude, Grok y Copilot están contrastados con fuentes públicas; ChatGPT y Gemini no. Si no coincide con tu pantalla, busca la opción de "mejorar el modelo" o "entrenamiento" en los ajustes de privacidad.</p>
+
+  <div class="platform">
+    <h3>Claude (Anthropic)</h3>
+    <ol>
+      <li>Abre Settings → Privacy.</li>
+      <li>Desactiva "Help improve Claude". Si lo activas en el futuro, tus chats pueden usarse para entrenar y la retención pasa a cinco años.</li>
+    </ol>
+    <p class="verify">Fuente: <a href="https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-privacy-settings">privacy.claude.com</a>. Aplica a los planes de consumo (Free, Pro, Max).</p>
+  </div>
+
+  <div class="platform">
+    <h3>Grok (X)</h3>
+    <ol>
+      <li>En X, abre Privacidad y seguridad → Intercambio de datos y personalización → Grok y colaboradores externos.</li>
+      <li>Desmarca la opción de entrenamiento.</li>
+    </ol>
+    <p class="verify">Fuente: <a href="https://help.x.com/using-x/about-grok">ayuda de X</a>. Según algunas fuentes, solo está disponible en la web. No lo hemos confirmado para la app móvil. Esto solo detiene el uso futuro, no borra lo ya recogido.</p>
+  </div>
+
+  <div class="platform">
+    <h3>Microsoft Copilot</h3>
+    <ol>
+      <li>Con la cuenta del centro (Microsoft Entra), la protección de datos empresarial se activa al iniciar sesión, sin configuración adicional.</li>
+      <li>Con cuenta personal, revisa el historial de actividad en <code>account.microsoft.com/privacy</code>.</li>
+    </ol>
+    <p class="verify">Fuente: <a href="https://learn.microsoft.com/copilot/microsoft-365/enterprise-data-protection">documentación de Microsoft</a>. Con la protección empresarial, los mensajes se registran para auditoría. Lo que no se usa es para entrenar los modelos base.</p>
+  </div>
+
+  <div class="platform">
+    <h3>ChatGPT y Google Gemini</h3>
+    <p>Busca en los ajustes de cada una la opción de mejora del modelo o de actividad de la aplicación, y desactívala. Los nombres exactos de los menús no están verificados aquí; compruébalos en la aplicación.</p>
+  </div>
+</section>
+
+<section class="section" id="cotejo" aria-labelledby="t-cotejo">
+  <h2 id="t-cotejo">Lista de cotejo rápida</h2>
+  <p>Para clasificar cualquier herramienta de IA en menos de un minuto antes de usarla con el alumnado o en el centro. Si tienes dudas en los puntos 2, 3 o 6, consulta con dirección y con el Delegado de Protección de Datos.</p>
+
+  <div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>Pregunta clave</th><th>Qué comprobar</th><th>Diagnóstico</th><th>Acción</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1. ¿Qué hace?</td><td>Genera texto o imágenes, ayuda a redactar, corrige o vigila al alumnado.</td><td><span class="badge b-info">Identificación</span></td><td>Define el uso pedagógico concreto.</td></tr>
+      <tr><td>2. ¿Detecta emociones o vigila?</td><td>Analiza expresiones faciales, voz o estado de ánimo, o clasifica al alumnado.</td><td><span class="badge b-red">Prohibido</span></td><td>No usar en el ámbito escolar. El Reglamento de IA (art. 5) prohíbe el reconocimiento de emociones en centros educativos, salvo excepciones médicas o de seguridad.</td></tr>
+      <tr><td>3. ¿Evalúa o decide sobre el alumno?</td><td>Califica automáticamente, predice abandono o perfila al estudiante.</td><td><span class="badge b-orange">Alto riesgo</span></td><td>Parar. Requiere aprobación de dirección, evaluación de impacto (RGPD, art. 35) y consentimiento de las familias cuando proceda.</td></tr>
+      <tr><td>4. ¿Es generativa o interactiva?</td><td>Modelo de lenguaje o creador de contenido visual.</td><td><span class="badge b-yellow">Riesgo limitado</span></td><td>Usar con transparencia hacia el alumnado, supervisión docente y cuenta del centro. No introducir datos personales.</td></tr>
+      <tr><td>5. ¿Es apoyo básico?</td><td>Corrector ortográfico, calendario o editor de texto sin generación de contenido.</td><td><span class="badge b-green">Riesgo mínimo</span></td><td>Uso libre según el criterio pedagógico habitual.</td></tr>
+      <tr><td>6. ¿Cumple RGPD y privacidad?</td><td>¿Los datos se almacenan en la UE? ¿Se usan para entrenar? ¿Permite borrar los datos?</td><td><span class="badge b-priv">Privacidad</span></td><td>Si sale de la UE o entrena con los datos, no introducir datos personales ni sensibles y consultar con el DPO.</td></tr>
+      <tr><td>7. ¿Qué cuenta y edad?</td><td>¿Se usa la cuenta institucional? Si la usan alumnos, ¿cumplen la edad mínima?</td><td><span class="badge b-user">Condiciones de uso</span></td><td>Prioriza la cuenta institucional. En España, la LOPDGDD fija en 14 años la edad para consentir el tratamiento de datos. Si no hay cuenta aprobada, no crees perfiles de alumno.</td></tr>
+      <tr><td>8. ¿Hay supervisión humana?</td><td>El docente revisa, filtra y decide antes de aplicar un resultado con el alumnado.</td><td><span class="badge b-human">Supervisión</span></td><td>Imprescindible. La IA propone borradores; el docente decide y firma.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Regla rápida</h3>
+  <ul>
+    <li><span class="badge b-red">Rojo</span> Vigila emociones o evalúa sin intervención humana: no se usa.</li>
+    <li><span class="badge b-yellow">Amarillo</span> Genera materiales o se usa en clase: cuenta del centro, sin nombres ni diagnósticos reales.</li>
+    <li><span class="badge b-green">Verde</span> Apoyo ofimático o diseño con datos anónimos: uso libre con criterio pedagógico.</li>
+  </ul>
+  <p class="verify">Las categorías de riesgo siguen la clasificación del Reglamento (UE) 2024/1689 (AI Act). Cuándo aplica cada obligación depende de su calendario de entrada en vigor; revísalo con el equipo TIC.</p>
+</section>
+
+</main>
+</div>
+<footer>E4e · Materiales de apoyo</footer>
+</body>
+</html>
